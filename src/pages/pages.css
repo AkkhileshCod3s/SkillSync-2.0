@@ -80,10 +80,14 @@
 .textarea {
   min-height: 48px;
   padding: 12px 15px;
-  background: var(--color-cream-light, #fffdf6);
+  background-color: var(--color-cream-light, #fffdf6);
   border: 1px solid var(--color-hairline, #e5dfd0);
   border-radius: 13px;
   color: var(--color-black, #171717);
+}
+
+.select {
+  padding-right: 42px;
 }
 
 .textarea {
@@ -839,7 +843,7 @@
   padding: 10px 13px;
   border: 1px solid rgba(0, 0, 0, 0.13);
   border-radius: 10px;
-  background: #fff;
+  background-color: #fff;
   color: var(--color-black);
   font: inherit;
   font-size: 12px;
@@ -849,11 +853,18 @@
     box-shadow 0.2s ease;
 }
 
+.explore-filter-bar select {
+  padding-right: 42px;
+}
+
 .explore-filter-bar input:focus,
 .explore-filter-bar select:focus,
-.explore-sort select:focus {
-  border-color: var(--color-teal, #438f86);
-  box-shadow: 0 0 0 3px rgba(67, 143, 134, 0.12);
+.explore-filter-bar select:focus-visible,
+.explore-sort select:focus,
+.explore-sort select:focus-visible {
+  border-color: #9d7bc2;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(220, 198, 245, 0.35);
 }
 
 .explore-filter-bar input::placeholder {
@@ -887,14 +898,17 @@
 
 .explore-sort select {
   min-height: 34px;
-  padding: 6px 10px;
+  padding: 6px 42px 6px 10px;
   border: 1px solid rgba(0, 0, 0, 0.13);
   border-radius: 8px;
-  background: #fff;
+  background-color: #fff;
   color: var(--color-black);
   font: inherit;
   font-size: 12px;
   outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .explore-results {
@@ -2996,18 +3010,22 @@
   min-height: 48px;
   border: 1px solid #e2e7e1;
   border-radius: 12px;
-  background: #fbfcfa;
+  background-color: #fbfcfa;
   color: #303630;
   font-size: 0.88rem;
   transition:
     border-color 160ms ease,
     box-shadow 160ms ease,
-    background 160ms ease;
+    background-color 160ms ease;
 }
 
 .sessions-field .input,
 .sessions-field .select {
   padding: 0 13px;
+}
+
+.sessions-field .select {
+  padding-right: 42px;
 }
 
 .sessions-field .textarea {
@@ -3017,11 +3035,12 @@
 
 .sessions-field .input:focus,
 .sessions-field .select:focus,
+.sessions-field .select:focus-visible,
 .sessions-field .textarea:focus {
-  border-color: #83a78c;
-  background: #fff;
+  border-color: #9d7bc2;
+  background-color: #fff;
   outline: none;
-  box-shadow: 0 0 0 3px rgba(108, 151, 119, 0.13);
+  box-shadow: 0 0 0 3px rgba(220, 198, 245, 0.35);
 }
 
 .sessions-field .input:disabled,
@@ -3877,19 +3896,23 @@
   min-width: 0;
   border: 1px solid #e1e7e0;
   border-radius: 11px;
-  background: #fbfcfa;
+  background-color: #fbfcfa;
   color: #333b34;
   font-size: 0.86rem;
   transition:
     border-color 160ms ease,
     box-shadow 160ms ease,
-    background 160ms ease;
+    background-color 160ms ease;
 }
 
 .profile-field .input,
 .profile-field .select {
   min-height: 46px;
   padding: 0 13px;
+}
+
+.profile-field .select {
+  padding-right: 42px;
 }
 
 .profile-field .textarea {
@@ -3900,11 +3923,12 @@
 
 .profile-field .input:focus,
 .profile-field .select:focus,
+.profile-field .select:focus-visible,
 .profile-field .textarea:focus {
-  border-color: #82a58a;
+  border-color: #9d7bc2;
   outline: none;
-  background: #fff;
-  box-shadow: 0 0 0 3px rgba(108, 151, 119, 0.13);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(220, 198, 245, 0.35);
 }
 
 .profile-field .input:disabled,

@@ -2335,3 +2335,72 @@
     width: auto;
   }
 }
+
+/* =========================================================
+   UNIFIED CUSTOM SELECT DROPDOWNS
+   ========================================================= */
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234a463f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 16px 16px;
+  accent-color: #9d7bc2;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+select:disabled {
+  cursor: not-allowed;
+}
+
+select:hover:not(:focus):not(:disabled) {
+  border-color: #b79fd6;
+}
+
+select:focus,
+select:focus-visible {
+  outline: none;
+  border-color: #9d7bc2;
+  box-shadow: 0 0 0 3px rgba(220, 198, 245, 0.35);
+}
+
+.sec--black select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f7f2df' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+select option,
+select optgroup {
+  font-family: var(--font-sans, "Inter", system-ui, -apple-system, sans-serif);
+  font-size: 14px;
+  color: var(--color-black, #171717);
+  background-color: var(--color-cream-light, #fffdf6);
+  padding: 10px 14px;
+}
+
+select optgroup {
+  font-weight: 600;
+  color: var(--color-muted-gray, #77736c);
+  background-color: var(--color-cream, #f7f2df);
+}
+
+select option:hover,
+select option:focus,
+select option:checked {
+  background-color: var(--color-lavender-soft, #eee3fa);
+  background: linear-gradient(0deg, #eee3fa 0%, #eee3fa 100%);
+  color: var(--color-black, #171717);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  select {
+    transition: none;
+  }
+}
