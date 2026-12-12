@@ -662,3 +662,10 @@ textarea:disabled {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Hide all decorative doodles */
+.hero__arc,
+.sketch,
+.decorative-doodle {
+  display: none !important;
+}
