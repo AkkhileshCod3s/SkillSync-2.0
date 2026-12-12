@@ -1,0 +1,11 @@
+-- =====================================================================
+--  SkillSync | Supabase | SCRIPT 3 : patch for an ALREADY DEPLOYED database
+--  Run once in Supabase -> SQL Editor. Safe to run more than once.
+--
+--  Problem: logged-out visitors got  "permission denied for function current_user_id"
+--  when the app loaded requests / sessions / learning plans, so the whole data load failed
+--  before login (Explore, landing page, etc.).
+--  Fix: let anon execute current_user_id(). For a visitor it returns NULL, so the
+--  "only my rows" policies return 0 rows instead of raising an error.
+-- =====================================================================
+GRANT EXECUTE ON FUNCTION current_user_id() TO anon;
