@@ -45,7 +45,7 @@ function Shell() {
         <ErrorBoundary key={pathname}>
           <Suspense fallback={<div className="empty-state">Loading…</div>}>
             {loading ? (
-              <div className="empty-state">Connecting to database…</div>
+              <div className="empty-state">Connecting to SkillSync...</div>
             ) : (
               <Routes>
                 <Route path="/" element={<Landing />} />
