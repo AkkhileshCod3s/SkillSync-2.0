@@ -14,7 +14,6 @@ import {
   UserRound,
   Clock,
   Plus,
-  Sparkles,
 } from 'lucide-react'
 import './pages.css'
 
@@ -199,10 +198,6 @@ export default function ProfileSetup() {
 
       {/* Intro */}
       <header className="setup-intro">
-        <div className="setup-intro__icon">
-          <Sparkles size={23} />
-        </div>
-
         <div className="setup-intro__content">
           <span className="setup-eyebrow">WELCOME TO SKILLSYNC</span>
           <h1>Build your profile</h1>

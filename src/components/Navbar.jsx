@@ -10,6 +10,7 @@ import {
 import { useApp } from '../AppContext'
 import { Button } from './ui'
 import NotificationBell from './NotificationBell'
+import { Sk } from './PageSkeleton'
 
 import logoNavbar from '../assets/logo-navbar.png'
 
@@ -25,7 +26,7 @@ export function LogoMark({ size = 32 }) {
 }
 
 export default function Navbar() {
-  const { db, currentUserId, actions } = useApp()
+  const { db, currentUserId, loading, actions } = useApp()
 
   const [open, setOpen] = useState(false)
 
@@ -143,13 +144,27 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop navigation */}
-        <div className="nav__links">
-          {renderNavigationLinks()}
+        <div className="nav__links" aria-hidden={loading || undefined}>
+          {loading ? (
+            <div className="sk-row sk-nav-links">
+              <Sk className="sk-nav-link" variant="pill" />
+              <Sk className="sk-nav-link" variant="pill" />
+              <Sk className="sk-nav-link" variant="pill" />
+              <Sk className="sk-nav-link" variant="pill" />
+            </div>
+          ) : (
+            renderNavigationLinks()
+          )}
         </div>
 
         {/* Desktop authentication actions */}
         <div className="nav__auth">
-          {user ? (
+          {loading ? (
+            <div className="sk-row" aria-hidden="true">
+              <Sk className="sk-nav-pill" variant="circle" />
+              <Sk className="sk-nav-btn" variant="pill" />
+            </div>
+          ) : user ? (
             <>
               <NotificationBell />
 
@@ -212,40 +227,51 @@ export default function Navbar() {
           className="nav-mobile"
           id="nav-mobile-menu"
         >
-          {renderNavigationLinks()}
-
-          {user ? (
-            <>
-              <Link
-                to={`/profile/${user.id}`}
-                className="nav__link"
-                onClick={closeMenu}
-              >
-                My Profile
-              </Link>
-
-              <button
-                type="button"
-                className="nav__link nav-mobile__logout"
-                onClick={handleLogout}
-              >
-                Log out
-              </button>
-            </>
-          ) : (
-            <div className="nav-mobile__auth">
-              <Link to="/login" onClick={closeMenu}>
-                <Button variant="outline" block>
-                  Log in
-                </Button>
-              </Link>
-
-              <Link to="/signup" onClick={closeMenu}>
-                <Button variant="primary" block arrow>
-                  Sign up
-                </Button>
-              </Link>
+          {loading ? (
+            <div className="sk-col" aria-hidden="true">
+              <Sk width="75%" height={36} variant="pill" />
+              <Sk width="65%" height={36} variant="pill" />
+              <Sk width="70%" height={36} variant="pill" />
+              <Sk width="100%" height={42} variant="pill" />
             </div>
+          ) : (
+            <>
+              {renderNavigationLinks()}
+
+              {user ? (
+                <>
+                  <Link
+                    to={`/profile/${user.id}`}
+                    className="nav__link"
+                    onClick={closeMenu}
+                  >
+                    My Profile
+                  </Link>
+
+                  <button
+                    type="button"
+                    className="nav__link nav-mobile__logout"
+                    onClick={handleLogout}
+                  >
+                    Log out
+                  </button>
+                </>
+              ) : (
+                <div className="nav-mobile__auth">
+                  <Link to="/login" onClick={closeMenu}>
+                    <Button variant="outline" block>
+                      Log in
+                    </Button>
+                  </Link>
+
+                  <Link to="/signup" onClick={closeMenu}>
+                    <Button variant="primary" block arrow>
+                      Sign up
+                    </Button>
+                  </Link>
+                </div>
+              )}
+            </>
           )}
         </div>
       )}

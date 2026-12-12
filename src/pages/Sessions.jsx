@@ -17,7 +17,6 @@ import {
   CheckCircle2,
   Users,
   CalendarDays,
-  Sparkles,
   X,
 } from 'lucide-react'
 import './pages.css'
@@ -205,7 +204,6 @@ export default function Sessions() {
       <header className="sessions-heading">
         <div className="sessions-heading__content">
           <span className="sessions-eyebrow">
-            <Sparkles size={14} />
             LEARN TOGETHER
           </span>
 
@@ -471,10 +469,6 @@ export default function Sessions() {
         {reviewFor && (
           <form className="sessions-review" onSubmit={submitReview}>
             <div className="sessions-review__top">
-              <div className="sessions-review__icon">
-                <Star size={23} />
-              </div>
-
               <button
                 type="button"
                 className="sessions-review__close"
@@ -564,7 +558,6 @@ export default function Sessions() {
                 className="btn btn--primary"
                 disabled={isSubmittingReview || !rating}
               >
-                <Star size={16} />
                 {isSubmittingReview ? 'Submitting...' : 'Submit review'}
               </button>
             </div>

@@ -9,6 +9,7 @@ import { useToast } from '../ToastContext';
 import { acceptedPartners } from '../data/logic';
 import useAsync from '../hooks/useAsync';
 import { Avatar } from '../components/ui';
+import { ChatMessagesSkeleton } from '../components/PageSkeleton';
 
 function formatMessageTime(date) {
   const parsedDate = new Date(date);
@@ -218,11 +219,7 @@ export default function Chat() {
                 aria-live="polite"
                 aria-label="Messages"
               >
-                {loading && messages.length === 0 && (
-                  <p className="chat__status">
-                    Loading messages...
-                  </p>
-                )}
+                {loading && messages.length === 0 && <ChatMessagesSkeleton />}
 
                 {error && (
                   <p className="chat__error" role="alert">

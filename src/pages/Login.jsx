@@ -1,12 +1,11 @@
 
 import { useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { ArrowRight, GraduationCap, Sparkles, Users } from 'lucide-react'
+import { ArrowRight, GraduationCap, Users } from 'lucide-react'
 import { useApp } from '../AppContext'
 import { Button } from '../components/ui'
 import FormField from '../components/FormField'
 import { validate, required, email } from '../data/validators'
-import logoMark from '../assets/logo-icon.png'
 import './Auth.css'
 
 const RULES = {
@@ -87,7 +86,6 @@ export default function Login() {
       <div className="login-layout">
         <aside className="login-intro">
           <span className="login-eyebrow">
-            <Sparkles size={15} />
             WELCOME TO SKILLSYNC
           </span>
 
@@ -119,19 +117,8 @@ export default function Login() {
         </aside>
 
         <section className="card auth-card login-card">
-          <div className="auth-card__brand">
-            <span className="auth-card__logo">
-              <img src={logoMark} alt="" />
-            </span>
-            <span>SkillSync</span>
-          </div>
-
           <div className="login-heading">
-            <span className="login-step">YOUR SPACE AWAITS</span>
             <h1>Welcome back!</h1>
-            <p className="muted">
-              Log in to manage your skill swaps and upcoming sessions.
-            </p>
           </div>
 
           {fromPath && (

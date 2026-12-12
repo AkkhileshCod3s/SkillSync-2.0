@@ -1,12 +1,11 @@
 
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowRight, GraduationCap, ShieldCheck, Sparkles } from 'lucide-react'
+import { ArrowRight, GraduationCap, ShieldCheck } from 'lucide-react'
 import { useApp } from '../AppContext'
 import { Button } from '../components/ui'
 import FormField from '../components/FormField'
 import { validate, required, email, minLength } from '../data/validators'
-import logoMark from '../assets/logo-icon.png'
 import './Auth.css'
 
 const RULES = {
@@ -82,7 +81,6 @@ export default function Signup() {
       <div className="signup-layout">
         <aside className="signup-intro">
           <span className="signup-eyebrow">
-            <Sparkles size={15} />
             LEARN. TEACH. CONNECT.
           </span>
 
@@ -131,19 +129,8 @@ export default function Signup() {
         </aside>
 
         <section className="card auth-card signup-card">
-          <div className="auth-card__brand">
-            <span className="auth-card__logo">
-              <img src={logoMark} alt="" />
-            </span>
-            <span>SkillSync</span>
-          </div>
-
           <div className="signup-heading">
-            <span className="signup-step">GET STARTED</span>
-            <h1>Create your account</h1>
-            <p className="muted">
-              A few details and you're ready to start exchanging skills.
-            </p>
+            <h1>Get started</h1>
           </div>
 
           {serverError && (

@@ -21,10 +21,8 @@ import {
   UserPlus,
   GraduationCap,
   BookOpen,
-  Star,
   Building2,
   CalendarDays,
-  Sparkles,
   Save,
   X,
   MessageSquareText,
@@ -285,7 +283,6 @@ export default function Profile() {
       <section className="profile-hero">
         <div className="profile-hero__top">
           <span className="profile-eyebrow">
-            <Sparkles size={14} />
             SKILLSYNC MEMBER
           </span>
 
@@ -350,7 +347,6 @@ export default function Profile() {
 
         {match && match.mutual.length > 0 && (
           <div className="profile-match-note">
-            <Sparkles size={16} />
             <span>
               You have {match.mutual.length} skill match
               {match.mutual.length === 1 ? '' : 'es'} with {user.name}.
@@ -631,16 +627,12 @@ export default function Profile() {
           </div>
 
           <span className="profile-review-count">
-            <Star size={15} />
             {reviews.length} {reviews.length === 1 ? 'review' : 'reviews'}
           </span>
         </div>
 
         {reviews.length === 0 ? (
           <div className="profile-reviews-empty">
-            <div className="profile-reviews-empty__icon">
-              <Star size={24} />
-            </div>
             <h3>No reviews yet</h3>
             <p>Reviews will appear here after completed learning sessions.</p>
           </div>

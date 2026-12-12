@@ -1929,7 +1929,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 6px 8px;
+  padding: 6px 10px;
   border-radius: 999px;
   background: #edf5ed;
   color: #5c8064;
@@ -1996,19 +1996,26 @@
 /* Quick action section */
 
 .dashboard-quick-section {
+  margin: 0 var(--page-gutter, 32px);
+  padding: 36px;
+  border-radius: 24px;
   overflow: hidden;
 }
 
 .dashboard-quick-page {
   position: relative;
   z-index: 1;
+  width: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 .dashboard-quick-heading {
-  margin-bottom: 25px;
+  margin-bottom: 24px;
 }
 
 .dashboard-quick-eyebrow {
+  display: inline-block;
   color: #b8c9b9;
   font-size: 0.7rem;
   font-weight: 800;
@@ -2116,6 +2123,10 @@
 @media (max-width: 1024px) {
   .dashboard-recommendation-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-quick-section {
+    padding: 30px 26px;
   }
 
   .dashboard-quick-grid {
@@ -2257,6 +2268,11 @@
 
   .dashboard-person-card {
     padding: 17px;
+  }
+
+  .dashboard-quick-section {
+    padding: 24px 18px;
+    border-radius: 19px;
   }
 
   .dashboard-quick-grid {

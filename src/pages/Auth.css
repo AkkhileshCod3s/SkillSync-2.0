@@ -358,7 +358,8 @@
 }
 
 .signup-heading {
-  margin-bottom: 26px;
+  margin-bottom: 24px;
+  text-align: center;
 }
 
 .signup-step {
@@ -366,10 +367,11 @@
 }
 
 .signup-heading h1 {
-  margin: 0 0 9px;
+  margin: 0;
   font-size: clamp(1.65rem, 3vw, 2rem);
   letter-spacing: -0.8px;
   line-height: 1.2;
+  text-align: center;
 }
 
 .signup-heading p.muted {
@@ -684,7 +686,8 @@
 }
 
 .login-heading {
-  margin-bottom: 26px;
+  margin-bottom: 24px;
+  text-align: center;
 }
 
 .login-step {
@@ -692,10 +695,11 @@
 }
 
 .login-heading h1 {
-  margin: 0 0 9px;
+  margin: 0;
   font-size: clamp(1.65rem, 3vw, 2rem);
   letter-spacing: -0.8px;
   line-height: 1.2;
+  text-align: center;
 }
 
 .login-heading p.muted {

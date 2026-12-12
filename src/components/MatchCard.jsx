@@ -4,7 +4,6 @@ import {
   ArrowLeftRight,
   Check,
   Clock,
-  Sparkles,
   UserPlus,
 } from 'lucide-react'
 
@@ -179,7 +178,6 @@ export default function MatchCard({
             title="Skill compatibility"
             aria-label={`Skill compatibility ${match.score}%`}
           >
-            <Sparkles size={13} aria-hidden="true" />
             {match.score}%
           </div>
         )}

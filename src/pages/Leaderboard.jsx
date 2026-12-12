@@ -6,6 +6,7 @@ import useAsync from '../hooks/useAsync'
 import { Avatar, Stars } from '../components/ui'
 import Reveal from '../components/Reveal'
 import Doodle from '../components/Doodle'
+import { LeaderboardContentSkeleton, Sk } from '../components/PageSkeleton'
 import {
   StarOutlineIcon,
   LoopIcon,
@@ -79,7 +80,11 @@ export default function Leaderboard() {
 
             <div className="leaderboard-total">
               <span className="leaderboard-total__number">
-                {loading ? '—' : rows.length}
+                {loading ? (
+                  <Sk width={36} height={26} className="sk-inline-count" />
+                ) : (
+                  rows.length
+                )}
               </span>
               <span className="leaderboard-total__label">
                 Ranked learners
@@ -116,16 +121,15 @@ export default function Leaderboard() {
           </div>
 
           <span className="leaderboard-category__count">
-            {loading ? 'Loading...' : `${rows.length} learners`}
+            {loading ? (
+              <Sk width={76} height={18} variant="pill" className="sk-inline-count" />
+            ) : (
+              `${rows.length} learners`
+            )}
           </span>
         </div>
 
-        {loading && (
-          <div className="leaderboard-state">
-            <div className="leaderboard-loader" />
-            <p>Loading leaderboard...</p>
-          </div>
-        )}
+        {loading && <LeaderboardContentSkeleton />}
 
         {!loading && error && (
           <div className="leaderboard-state leaderboard-state--error" role="alert">

@@ -14,16 +14,13 @@ import Reveal from '../components/Reveal'
 import Doodle from '../components/Doodle'
 import {
   SwapArrowsIcon,
-  LoopIcon,
   BookIcon,
-  SquiggleIcon,
 } from '../components/doodleIcons'
 import {
   CalendarDays,
   ArrowUpRight,
   Users,
   UserRound,
-  Sparkles,
   Compass,
   MessageCircle,
   BookOpen,
@@ -98,7 +95,6 @@ export default function Dashboard() {
             <header className="dashboard-welcome">
               <div className="dashboard-welcome__content">
                 <span className="dashboard-eyebrow">
-                  <Sparkles size={14} />
                   YOUR SKILLSYNC SPACE
                 </span>
 
@@ -356,7 +352,6 @@ export default function Dashboard() {
                         <Avatar name={profile.name} size={48} />
 
                         <span className="dashboard-match-score">
-                          <Sparkles size={13} />
                           {match.score}% match
                         </span>
                       </div>
@@ -420,19 +415,7 @@ export default function Dashboard() {
 
       {/* Quick actions */}
       <section className="sec sec--black dashboard-quick-section">
-        <Doodle
-          icon={LoopIcon}
-          desktop={{ top: 24, left: 16, size: 36, rotate: 8 }}
-          opacity={0.18}
-        />
-
-        <Doodle
-          icon={SquiggleIcon}
-          desktop={{ bottom: 24, right: 24, size: 40, rotate: -7 }}
-          opacity={0.16}
-        />
-
-        <div className="page section dashboard-quick-page">
+        <div className="dashboard-quick-page">
           <Reveal delay={100}>
             <div className="dashboard-quick-heading">
               <div>

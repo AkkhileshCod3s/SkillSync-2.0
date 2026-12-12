@@ -452,11 +452,9 @@
 }
 
 .match-card__score {
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
 
   flex-shrink: 0;
   min-width: 48px;
@@ -464,10 +462,6 @@
   color: var(--color-black, #171717);
   font-size: 17px;
   font-weight: 650;
-}
-
-.match-card__score svg {
-  color: #a17bc3;
 }
 
 .match-card__bio {

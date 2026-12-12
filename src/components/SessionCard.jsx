@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   Clock,
   Share2,
-  Sparkles,
   Video,
   XCircle,
 } from 'lucide-react'
@@ -174,7 +173,6 @@ export default function SessionCard({
                   onClick={() => onOpenReview(session)}
                   disabled={Boolean(busyAction)}
                 >
-                  <Sparkles size={14} aria-hidden="true" />
                   Leave review
                 </button>
               )

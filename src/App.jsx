@@ -4,6 +4,7 @@ import Navbar from './components/Navbar'
 import GraphBackground from './components/GraphBackground'
 import ProtectedRoute from './components/ProtectedRoute'
 import ErrorBoundary from './components/ErrorBoundary'
+import PageSkeleton from './components/PageSkeleton'
 import { AppProvider, useApp } from './AppContext'
 import { ToastProvider } from './ToastContext'
 import logoMark from './assets/logo-icon.png'
@@ -43,9 +44,9 @@ function Shell() {
       <main className={isLanding ? 'app__main app__main--landing' : 'app__main'}>
         {/* key={pathname}: the boundary resets every time the user opens another page */}
         <ErrorBoundary key={pathname}>
-          <Suspense fallback={<div className="empty-state">Loading…</div>}>
+          <Suspense fallback={<PageSkeleton pathname={pathname} />}>
             {loading ? (
-              <div className="empty-state">Connecting to SkillSync...</div>
+              <PageSkeleton pathname={pathname} />
             ) : (
               <Routes>
                 <Route path="/" element={<Landing />} />

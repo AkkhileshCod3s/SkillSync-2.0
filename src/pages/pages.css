@@ -2382,17 +2382,18 @@
 
 /* Overview statistics */
 
-.connections-stat > div {
+.connections-stat > div:last-child {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 4px;
   min-width: 0;
 }
 
-.connections-stat > div span {
+.connections-stat > div:last-child span {
   color: var(--color-muted-gray);
   font-size: 0.76rem;
-  line-height: 1.4;
+  line-height: 1.3;
 }
 
 /* Tabs */
@@ -2429,12 +2430,12 @@
 
   .connections-stat {
     padding: 14px;
-    gap: 10px;
+    gap: 12px;
   }
 
-  .connections-stat__icon {
-    width: 36px;
-    height: 36px;
+  .connections-stat .connections-stat__icon {
+    width: 38px;
+    height: 38px;
   }
 }
 
@@ -2518,7 +2519,7 @@
 .connections-stat {
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 14px;
   min-width: 0;
   padding: 18px;
   border: 1px solid var(--color-hairline);
@@ -2534,13 +2535,19 @@
   box-shadow: 0 7px 20px rgba(0, 0, 0, 0.04);
 }
 
-.connections-stat__icon {
-  display: grid;
-  place-items: center;
+.connections-stat .connections-stat__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 42px;
   height: 42px;
   flex-shrink: 0;
   border-radius: 13px;
+}
+
+.connections-stat__icon svg {
+  display: block;
+  flex-shrink: 0;
 }
 
 .connections-stat__icon--sent {
@@ -2558,20 +2565,24 @@
 .connections-stat > div:last-child {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  justify-content: center;
+  gap: 4px;
   min-width: 0;
 }
 
 .connections-stat strong {
+  display: block;
   font-family: var(--font-serif-display);
   font-size: 1.7rem;
   font-weight: 400;
-  line-height: 1;
+  line-height: 1.05;
 }
 
 .connections-stat span {
+  display: block;
   color: var(--color-muted-gray);
   font-size: 0.76rem;
+  line-height: 1.3;
 }
 
 /* Tabs */
@@ -3177,7 +3188,7 @@
 .sessions-review__top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
 }
 
 .sessions-review__icon {
@@ -3216,7 +3227,7 @@
 }
 
 .sessions-review h2 {
-  margin: -10px 0 0;
+  margin: 0;
   color: #292e2a;
   font-family: var(--font-serif-display, Georgia, serif);
   font-size: 1.75rem;
@@ -3225,7 +3236,7 @@
 }
 
 .sessions-review__description {
-  margin: -10px 0 0;
+  margin: 0;
   color: #838b83;
   font-size: 0.86rem;
   line-height: 1.6;
