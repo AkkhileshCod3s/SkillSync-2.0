@@ -1,6 +1,6 @@
 <div align="center">
  
-<img src="src/assets/logo-icon.png" alt="SkillSync logo" width="90" />
+<img src="docs/favicon.png" alt="SkillSync logo" width="90" />
  
 # SkillSync
  
