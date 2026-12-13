@@ -14,7 +14,7 @@ A free peer-to-peer platform where students trade skills instead of paying for c
 ![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?logo=supabase&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Tested%20with-Vitest-6E9F18?logo=vitest&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?logo=vercel&logoColor=white)
- 
+
 </div>
  
 ---
@@ -261,7 +261,7 @@ The app is deployed on **Vercel**: https://skillsync-in.vercel.app/
  
 <div align="center">
  
-Made with care by students, for students. If you like the project, please give it a ⭐
+If you like the project, please give it a ⭐
  
 </div>
  
