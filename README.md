@@ -190,7 +190,7 @@ SkillSync-2.0/
 │   ├── 02_seed.sql                # demo data
 │   ├── 03_fix_anon_access.sql     # patch for already deployed databases
 │   └── SkillSync_ER_Diagram.svg   # ER diagram
-├── docs/screenshots/              # images used in this README
+├── docs/                          # images used in this README
 ├── src/
 │   ├── api.js                     # all Supabase calls (views for reads, rpc_* for writes)
 │   ├── App.jsx                    # routes (lazy-loaded pages)
