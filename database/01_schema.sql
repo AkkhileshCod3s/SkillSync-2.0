@@ -497,3 +497,6 @@ CREATE POLICY p_messages_mine ON messages FOR SELECT
     USING (current_user_id() IN (sender_id, receiver_id));
 CREATE POLICY p_notifications_mine ON notifications FOR SELECT
     USING (user_id = current_user_id());
+
+
+GRANT EXECUTE ON FUNCTION current_user_id() TO anon;
