@@ -21,7 +21,7 @@ A free peer-to-peer platform where students trade skills instead of paying for c
  
 ## About the Project
  
-Students often struggle with four things: learning is costly, it is hard to find peers who can teach you, help rarely flows both ways, and it is difficult to stay on track.
+Students often struggle with four things: **learning is costly, it is hard to find peers who can teach you, help rarely flows both ways, and it is difficult to stay on track**.
  
 SkillSync addresses each of these. You list the skills you can **teach** and the skills you want to **learn**. SkillSync matches you with people whose skills complement yours, you send a connection request, and then you schedule swap sessions, chat, and track your progress. Nobody pays.
  
