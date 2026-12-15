@@ -187,7 +187,6 @@ SkillSync-2.0/
 ├── database/
 │   ├── 01_schema.sql              # tables, views, triggers, RPCs, RLS
 │   ├── 02_seed.sql                # demo data
-│   ├── 03_fix_anon_access.sql     # patch for already deployed databases
 │   └── SkillSync_ER_Diagram.svg   # ER diagram
 ├── docs/                          # images used in this README
 ├── src/
