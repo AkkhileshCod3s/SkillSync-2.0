@@ -13,6 +13,7 @@ import {
 } from '../data/logic'
 import useDebounce from '../hooks/useDebounce'
 import MatchCard from '../components/MatchCard'
+import Select from '../components/Select'
 import { Button } from '../components/ui'
 import Reveal from '../components/Reveal'
 import Doodle from '../components/Doodle'
@@ -91,10 +92,10 @@ export default function Explore() {
     sort,
   ])
 
-  const setFilter = (key) => (event) => {
+  const setFilter = (key) => (value) => {
     setFilters((previous) => ({
       ...previous,
-      [key]: event.target.value,
+      [key]: value,
     }))
     setVisible(PAGE_SIZE)
   }
@@ -212,47 +213,47 @@ export default function Explore() {
                 placeholder="Search any skill..."
                 aria-label="Search by skill"
                 value={filters.skill}
-                onChange={setFilter('skill')}
+                onChange={(event) => setFilter('skill')(event.target.value)}
               />
 
-              <select
+              <Select
                 value={filters.level}
                 onChange={setFilter('level')}
                 aria-label="Filter by level"
-              >
-                <option value="">All levels</option>
-                {levels.map((level) => (
-                  <option key={level} value={level}>
-                    {level}
-                  </option>
-                ))}
-              </select>
+                placeholder="All levels"
+                options={[
+                  { value: '', label: 'All levels' },
+                  ...levels.map((level) => ({ value: level, label: level })),
+                ]}
+              />
 
-              <select
+              <Select
                 value={filters.availability}
                 onChange={setFilter('availability')}
                 aria-label="Filter by availability"
-              >
-                <option value="">Any availability</option>
-                {availabilities.map((availability) => (
-                  <option key={availability} value={availability}>
-                    {availability}
-                  </option>
-                ))}
-              </select>
+                placeholder="Any availability"
+                options={[
+                  { value: '', label: 'Any availability' },
+                  ...availabilities.map((availability) => ({
+                    value: availability,
+                    label: availability,
+                  })),
+                ]}
+              />
 
-              <select
+              <Select
                 value={filters.college}
                 onChange={setFilter('college')}
                 aria-label="Filter by college"
-              >
-                <option value="">Any college</option>
-                {colleges.map((college) => (
-                  <option key={college} value={college}>
-                    {college}
-                  </option>
-                ))}
-              </select>
+                placeholder="Any college"
+                options={[
+                  { value: '', label: 'Any college' },
+                  ...colleges.map((college) => ({
+                    value: college,
+                    label: college,
+                  })),
+                ]}
+              />
             </div>
 
             <div className="explore-filter-footer">
@@ -264,15 +265,16 @@ export default function Explore() {
 
               <label className="explore-sort">
                 <span>Sort by</span>
-                <select
+                <Select
                   value={sort}
-                  onChange={(event) => setSort(event.target.value)}
+                  onChange={setSort}
                   aria-label="Sort profiles"
-                >
-                  <option value="match">Best match</option>
-                  <option value="rating">Top rated</option>
-                  <option value="name">Name (A–Z)</option>
-                </select>
+                  options={[
+                    { value: 'match', label: 'Best match' },
+                    { value: 'rating', label: 'Top rated' },
+                    { value: 'name', label: 'Name (A–Z)' },
+                  ]}
+                />
               </label>
             </div>
           </section>

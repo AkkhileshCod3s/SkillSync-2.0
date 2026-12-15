@@ -12,6 +12,7 @@ import {
   userById,
 } from '../data/logic'
 import { Avatar, Stars } from '../components/ui'
+import Select from '../components/Select'
 import SkillTag from '../components/SkillTag'
 import {
   ArrowLeftRight,
@@ -370,36 +371,33 @@ export default function Profile() {
 
             <div className="field profile-field">
               <label htmlFor="profile-level">Skill level</label>
-              <select
+              <Select
                 id="profile-level"
-                className="select"
                 value={form.level}
-                onChange={(event) =>
-                  setForm({ ...form, level: event.target.value })
-                }
+                onChange={(level) => setForm({ ...form, level })}
+                options={['Beginner', 'Intermediate', 'Advanced'].map(
+                  (level) => ({ value: level, label: level })
+                )}
                 disabled={saving}
-              >
-                <option>Beginner</option>
-                <option>Intermediate</option>
-                <option>Advanced</option>
-              </select>
+              />
             </div>
 
             <div className="field profile-field">
               <label htmlFor="profile-availability">Availability</label>
-              <select
+              <Select
                 id="profile-availability"
-                className="select"
                 value={form.availability}
-                onChange={(event) =>
-                  setForm({ ...form, availability: event.target.value })
+                onChange={(availability) =>
+                  setForm({ ...form, availability })
                 }
+                options={['Flexible', 'Weekday evenings', 'Weekends'].map(
+                  (availability) => ({
+                    value: availability,
+                    label: availability,
+                  })
+                )}
                 disabled={saving}
-              >
-                <option>Flexible</option>
-                <option>Weekday evenings</option>
-                <option>Weekends</option>
-              </select>
+              />
             </div>
           </div>
 

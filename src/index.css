@@ -139,8 +139,7 @@ video {
 
 button,
 input,
-textarea,
-select {
+textarea {
   font: inherit;
 }
 
@@ -389,7 +388,6 @@ p {
    ========================================================= */
 
 input,
-select,
 textarea {
   width: 100%;
   min-width: 0;
@@ -415,7 +413,6 @@ textarea {
 }
 
 input:focus,
-select:focus,
 textarea:focus {
   border-color: #765a98;
   box-shadow: 0 0 0 3px rgba(220, 198, 245, 0.35);
@@ -427,7 +424,6 @@ textarea::placeholder {
 }
 
 input:disabled,
-select:disabled,
 textarea:disabled {
   opacity: 0.6;
   cursor: not-allowed;
@@ -482,7 +478,6 @@ input[type="time"] {
 }
 
 .sec--black input,
-.sec--black select,
 .sec--black textarea {
   background: #211f1c;
   color: var(--color-cream);
@@ -643,7 +638,6 @@ button {
 /* Consistent disabled state */
 button:disabled,
 input:disabled,
-select:disabled,
 textarea:disabled {
   opacity: 0.6;
   cursor: not-allowed;

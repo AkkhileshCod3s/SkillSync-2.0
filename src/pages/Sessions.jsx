@@ -10,6 +10,7 @@ import {
   skillNameById,
 } from '../data/logic'
 import SessionCard from '../components/SessionCard'
+import Select from '../components/Select'
 import { Modal } from '../components/ui'
 import {
   CalendarPlus,
@@ -56,7 +57,8 @@ export default function Sessions() {
   const [form, setForm] = useState({
     connectionId: '',
     skillId: '',
-    scheduledAt: '',
+    date: '',
+    time: '',
   })
 
   const [reviewFor, setReviewFor] = useState(null)
@@ -95,12 +97,15 @@ export default function Sessions() {
   const handleSchedule = async (event) => {
     event.preventDefault()
 
-    if (!form.connectionId || !form.skillId || !form.scheduledAt) {
+    const scheduledAt =
+      form.date && form.time ? `${form.date}T${form.time}` : ''
+
+    if (!form.connectionId || !form.skillId || !scheduledAt) {
       toast.error('Pick a connection, a skill, and a time first.')
       return
     }
 
-    if (form.scheduledAt < nowLocal()) {
+    if (scheduledAt < nowLocal()) {
       toast.error('Please pick a time in the future.')
       return
     }
@@ -112,13 +117,13 @@ export default function Sessions() {
         actions.scheduleSession({
           partnerId: form.connectionId,
           skillId: form.skillId,
-          scheduledAt: form.scheduledAt,
+          scheduledAt,
         }),
       `Session scheduled with ${partner?.name || 'partner'}!`
     )
 
     if (res?.ok) {
-      setForm({ connectionId: '', skillId: '', scheduledAt: '' })
+      setForm({ connectionId: '', skillId: '', date: '', time: '' })
     }
   }
 
@@ -241,28 +246,19 @@ export default function Sessions() {
           <div className="sessions-form__grid">
             <div className="sessions-field">
               <label htmlFor="session-partner">Your connection</label>
-              <select
+              <Select
                 id="session-partner"
-                className="select"
                 value={form.connectionId}
-                onChange={(event) =>
-                  setForm({
-                    ...form,
-                    connectionId: event.target.value,
-                    skillId: '',
-                  })
+                onChange={(connectionId) =>
+                  setForm({ ...form, connectionId, skillId: '' })
                 }
+                placeholder="Choose a partner..."
+                options={partners.map(({ partner }) => ({
+                  value: partner.id,
+                  label: `${partner.name} (${partner.college})`,
+                }))}
                 disabled={partners.length === 0 || isScheduling}
-                required
-              >
-                <option value="">Choose a partner...</option>
-
-                {partners.map(({ partner }) => (
-                  <option key={partner.id} value={partner.id}>
-                    {partner.name} ({partner.college})
-                  </option>
-                ))}
-              </select>
+              />
               <span className="sessions-field__hint">
                 Select an accepted connection.
               </span>
@@ -270,43 +266,58 @@ export default function Sessions() {
 
             <div className="sessions-field">
               <label htmlFor="session-skill">Skill to practice</label>
-              <select
+              <Select
                 id="session-skill"
-                className="select"
                 value={form.skillId}
-                onChange={(event) =>
-                  setForm({ ...form, skillId: event.target.value })
-                }
+                onChange={(skillId) => setForm({ ...form, skillId })}
+                placeholder="Choose a skill..."
+                options={selectedPartnerSkills.map((skill) => ({
+                  value: skill.id,
+                  label: skill.name,
+                }))}
                 disabled={isScheduling}
-                required
-              >
-                <option value="">Choose a skill...</option>
-
-                {selectedPartnerSkills.map((skill) => (
-                  <option key={skill.id} value={skill.id}>
-                    {skill.name}
-                  </option>
-                ))}
-              </select>
+              />
               <span className="sessions-field__hint">
                 Pick the skill for your session.
               </span>
             </div>
 
             <div className="sessions-field">
-              <label htmlFor="session-datetime">Date and time</label>
-              <input
-                id="session-datetime"
-                type="datetime-local"
-                min={nowLocal()}
-                className="input"
-                value={form.scheduledAt}
-                onChange={(event) =>
-                  setForm({ ...form, scheduledAt: event.target.value })
-                }
-                disabled={isScheduling}
-                required
-              />
+              <label htmlFor="session-date">Date and time</label>
+              <div className="sessions-datetime">
+                <div className="sessions-datetime__field">
+                  <CalendarDays size={16} aria-hidden="true" />
+                  <input
+                    id="session-date"
+                    type="date"
+                    className="input"
+                    min={nowLocal().slice(0, 10)}
+                    value={form.date}
+                    onChange={(event) =>
+                      setForm({ ...form, date: event.target.value })
+                    }
+                    onClick={(event) => event.target.showPicker?.()}
+                    disabled={isScheduling}
+                    required
+                  />
+                </div>
+
+                <div className="sessions-datetime__field">
+                  <Clock3 size={16} aria-hidden="true" />
+                  <input
+                    id="session-time"
+                    type="time"
+                    className="input"
+                    value={form.time}
+                    onChange={(event) =>
+                      setForm({ ...form, time: event.target.value })
+                    }
+                    onClick={(event) => event.target.showPicker?.()}
+                    disabled={isScheduling}
+                    required
+                  />
+                </div>
+              </div>
               <span className="sessions-field__hint">
                 Choose a future date and time.
               </span>

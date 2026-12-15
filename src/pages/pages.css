@@ -72,17 +72,12 @@
   color: var(--color-black, #171717);
 }
 
-.select {
-  padding-right: 42px;
-}
-
 .textarea {
   min-height: 110px;
   resize: vertical;
 }
 
 .field input:focus,
-.field select:focus,
 .field textarea:focus {
   border-color: #765a98;
   outline: none;
@@ -132,7 +127,7 @@
   max-width: 280px;
 }
 
-.filter-bar select {
+.filter-bar .select-root {
   width: auto;
   min-width: 155px;
   max-width: 220px;
@@ -432,7 +427,7 @@
   }
 
   .filter-bar input,
-  .filter-bar select {
+  .filter-bar .select-root {
     width: 100%;
     max-width: none;
   }
@@ -741,7 +736,7 @@
 }
 
 .explore-filter-bar input,
-.explore-filter-bar select {
+.explore-filter-bar .select__trigger {
   width: 100%;
   max-width: none;
   min-width: 0;
@@ -759,15 +754,11 @@
     box-shadow 0.2s ease;
 }
 
-.explore-filter-bar select {
-  padding-right: 42px;
-}
-
 .explore-filter-bar input:focus,
-.explore-filter-bar select:focus,
-.explore-filter-bar select:focus-visible,
-.explore-sort select:focus,
-.explore-sort select:focus-visible {
+.explore-filter-bar .select__trigger:focus,
+.explore-filter-bar .select__trigger:focus-visible,
+.explore-sort .select__trigger:focus,
+.explore-sort .select__trigger:focus-visible {
   border-color: #765a98;
   outline: none;
   box-shadow: 0 0 0 3px rgba(220, 198, 245, 0.35);
@@ -802,9 +793,13 @@
   font-weight: 600;
 }
 
-.explore-sort select {
+.explore-sort .select-root {
+  min-width: 130px;
+}
+
+.explore-sort .select__trigger {
   min-height: 34px;
-  padding: 6px 42px 6px 10px;
+  padding: 6px 10px;
   border: 1px solid rgba(0, 0, 0, 0.13);
   border-radius: 8px;
   background-color: #fffdf6;
@@ -966,7 +961,7 @@
   }
 
   .explore-filter-bar input,
-  .explore-filter-bar select {
+  .explore-filter-bar .select__trigger {
     min-height: 43px;
   }
 
@@ -981,7 +976,7 @@
     width: 100%;
   }
 
-  .explore-sort select {
+  .explore-sort .select-root {
     flex: 1;
     max-width: 190px;
   }
@@ -2405,7 +2400,8 @@
   padding: 18px;
   border: 1px solid var(--color-hairline);
   border-radius: 16px;
-  background: var(--color-cream);
+  background: var(--color-cream-light);
+  box-shadow: var(--shadow-subtle);
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
@@ -2413,7 +2409,7 @@
 
 .connections-stat:hover {
   transform: translateY(-2px);
-  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--shadow-card);
 }
 
 .connections-stat .connections-stat__icon {
@@ -2432,15 +2428,18 @@
 }
 
 .connections-stat__icon--sent {
-  background: rgba(118, 90, 152, 0.2);
+  background: #eee3fa;
+  color: #765a98;
 }
 
 .connections-stat__icon--received {
-  background: rgba(210, 166, 78, 0.23);
+  background: #faf0da;
+  color: #9a6b1f;
 }
 
 .connections-stat__icon--accepted {
-  background: rgba(57, 123, 84, 0.17);
+  background: #eaf3ec;
+  color: #397b54;
 }
 
 .connections-stat > div:last-child {
@@ -2883,8 +2882,8 @@
   padding: 0 13px;
 }
 
-.sessions-field .select {
-  padding-right: 42px;
+.sessions-field .select__trigger {
+  padding-right: 13px;
 }
 
 .sessions-field .textarea {
@@ -2913,6 +2912,36 @@
   color: #77736c;
   font-size: 0.74rem;
   line-height: 1.45;
+}
+
+.sessions-datetime {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 9px;
+}
+
+.sessions-datetime__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.sessions-datetime__field > svg {
+  position: absolute;
+  left: 12px;
+  color: #77736c;
+  pointer-events: none;
+}
+
+.sessions-datetime__field .input {
+  width: 100%;
+  padding-left: 36px;
+  cursor: pointer;
+}
+
+.sessions-datetime__field input::-webkit-calendar-picker-indicator {
+  display: none;
 }
 
 .sessions-form__footer {
@@ -3302,6 +3331,10 @@
   .sessions-form__grid {
     grid-template-columns: 1fr;
     gap: 17px;
+  }
+
+  .sessions-datetime {
+    grid-template-columns: 1fr;
   }
 
   .sessions-field:last-child {
@@ -3760,8 +3793,8 @@
   padding: 0 13px;
 }
 
-.profile-field .select {
-  padding-right: 42px;
+.profile-field .select__trigger {
+  padding-right: 13px;
 }
 
 .profile-field .textarea {

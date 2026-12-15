@@ -9,6 +9,7 @@ import { useToast } from '../ToastContext';
 import { acceptedPartners } from '../data/logic';
 import useAsync from '../hooks/useAsync';
 import { Avatar } from '../components/ui';
+import Reveal from '../components/Reveal';
 import { ChatMessagesSkeleton } from '../components/PageSkeleton';
 
 function formatMessageTime(date) {
@@ -91,27 +92,30 @@ export default function Chat() {
   return (
     <main className="page section chat-page">
 
-      <div className="chat-page__heading">
-        <div>
-          <span className="chat-page__eyebrow">
-            STAY CONNECTED
-          </span>
+      <Reveal delay={0}>
+        <div className="chat-page__heading">
+          <div>
+            <span className="chat-page__eyebrow">
+              STAY CONNECTED
+            </span>
 
-          <h1 className="page-heading">
-            Messages
-          </h1>
+            <h1 className="page-heading">
+              Messages
+            </h1>
 
-          <p className="page-sub">
-            Chat with people whose connection request is accepted.
-          </p>
+            <p className="page-sub">
+              Chat with people whose connection request is accepted.
+            </p>
+          </div>
+
+          <div className="chat-page__heading-icon">
+            <MessageCircle size={24} />
+          </div>
         </div>
+      </Reveal>
 
-        <div className="chat-page__heading-icon">
-          <MessageCircle size={24} />
-        </div>
-      </div>
-
-      <div className="chat">
+      <Reveal delay={80}>
+        <div className="chat">
 
         {/* Connection list */}
 
@@ -160,7 +164,7 @@ export default function Chat() {
 
                     <span className="chat__partner-info">
                       <strong>{partner.name}</strong>
-                      <small>Open conversation</small>
+                      <small>{partner.college || 'SkillSync member'}</small>
                     </span>
                   </button>
                 );
@@ -292,7 +296,8 @@ export default function Chat() {
           )}
         </section>
 
-      </div>
+        </div>
+      </Reveal>
     </main>
   );
 }

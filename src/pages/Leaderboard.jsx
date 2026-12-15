@@ -1,8 +1,9 @@
 
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Sparkles, ArrowRight } from '../assets/icons'
+import { Sparkles, ArrowRight, Star, CalendarDays, Trophy } from '../assets/icons'
 import { api } from '../api'
+import { useApp } from '../AppContext'
 import useAsync from '../hooks/useAsync'
 import { Avatar, Stars } from '../components/ui'
 import Reveal from '../components/Reveal'
@@ -15,15 +16,19 @@ import {
 } from '../components/doodleIcons'
 
 const TABS = [
-  { key: 'rating', label: 'Top rated', description: 'Highest-rated teachers' },
-  { key: 'sessions', label: 'Most sessions', description: 'Most completed sessions' },
+  { key: 'rating', label: 'Top rated', description: 'Highest-rated teachers', icon: Star },
+  { key: 'sessions', label: 'Most sessions', description: 'Most completed sessions', icon: CalendarDays },
 ]
 
 const RANK_LABELS = ['1st', '2nd', '3rd']
 
 export default function Leaderboard() {
+  const { currentUserId } = useApp()
   const { data, loading, error } = useAsync(() => api.getLeaderboard(), [])
   const [tab, setTab] = useState('rating')
+
+  const isMe = (person) =>
+    currentUserId != null && String(person.user_id) === String(currentUserId)
 
   const rows = useMemo(() => {
     const list = [...(data || [])]
@@ -79,17 +84,23 @@ export default function Leaderboard() {
               </p>
             </div>
 
-            <div className="leaderboard-total">
-              <span className="leaderboard-total__number">
-                {loading ? (
-                  <Sk width={36} height={26} className="sk-inline-count" />
-                ) : (
-                  rows.length
-                )}
-              </span>
-              <span className="leaderboard-total__label">
-                Ranked learners
-              </span>
+            <div className="leaderboard-header__side">
+              <div className="leaderboard-header__icon" aria-hidden="true">
+                <Trophy size={26} />
+              </div>
+
+              <div className="leaderboard-total">
+                <span className="leaderboard-total__number">
+                  {loading ? (
+                    <Sk width={36} height={26} className="sk-inline-count" />
+                  ) : (
+                    rows.length
+                  )}
+                </span>
+                <span className="leaderboard-total__label">
+                  Ranked learners
+                </span>
+              </div>
             </div>
           </header>
         </Reveal>
@@ -107,6 +118,7 @@ export default function Leaderboard() {
                 }`}
                 onClick={() => setTab(item.key)}
               >
+                <item.icon size={15} aria-hidden="true" />
                 <span>{item.label}</span>
               </button>
             ))}
@@ -160,9 +172,15 @@ export default function Leaderboard() {
               <section className="leaderboard-top">
                 <div className="leaderboard-top__grid">
                   {topThree.map((person, index) => (
-                    <Reveal key={person.user_id} delay={index * 100}>
+                    <Reveal
+                      key={person.user_id}
+                      delay={index * 100}
+                      className={`leaderboard-top-slot leaderboard-top-slot--${index + 1}`}
+                    >
                       <article
-                        className={`leaderboard-top-card leaderboard-top-card--${index + 1}`}
+                        className={`leaderboard-top-card leaderboard-top-card--${index + 1} ${
+                          isMe(person) ? 'leaderboard-top-card--me' : ''
+                        }`}
                       >
                         <span className="leaderboard-top-card__rank">
                           {RANK_LABELS[index]}
@@ -172,8 +190,13 @@ export default function Leaderboard() {
                           to={`/profile/${person.user_id}`}
                           className="leaderboard-top-card__profile"
                         >
-                          <Avatar name={person.name} size={58} />
-                          <strong>{person.name}</strong>
+                          <Avatar name={person.name} size={index === 0 ? 68 : 58} />
+                          <strong>
+                            {person.name}
+                            {isMe(person) && (
+                              <span className="leaderboard-you">You</span>
+                            )}
+                          </strong>
                         </Link>
 
                         <span className="leaderboard-top-card__college">
@@ -217,7 +240,7 @@ export default function Leaderboard() {
                       key={person.user_id}
                       className={`card leader-row leaderboard-row ${
                         index < 3 ? `leaderboard-row--top-${index + 1}` : ''
-                      }`}
+                      } ${isMe(person) ? 'leaderboard-row--me' : ''}`}
                     >
                       <span className="leader-row__rank leaderboard-row__rank">
                         {rank}
@@ -228,6 +251,9 @@ export default function Leaderboard() {
                       <div className="leader-row__info leaderboard-row__info">
                         <Link to={`/profile/${person.user_id}`}>
                           {person.name}
+                          {isMe(person) && (
+                            <span className="leaderboard-you">You</span>
+                          )}
                         </Link>
                         <span className="muted">
                           {person.college || 'College not specified'}
