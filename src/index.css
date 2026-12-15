@@ -665,7 +665,6 @@ textarea:disabled {
 
 /* Hide all decorative doodles */
 .hero__arc,
-.sketch,
 .decorative-doodle {
   display: none !important;
 }

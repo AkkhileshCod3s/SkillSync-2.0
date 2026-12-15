@@ -10,77 +10,34 @@ import {
 import { Avatar, Stars } from './ui'
 import SkillTag from './SkillTag'
 
-import './components.css'
-
 export default function MatchCard({
   profile,
-  skills,
   match,
   relation,
-  connected,
   onConnect,
   onAccept,
-  busy = false,
 }) {
   if (!profile) return null
 
-  const cardSkills =
-    skills || profile.skills || { teach: [], learn: [] }
-
-  const teachList = Array.isArray(cardSkills.teach)
-    ? cardSkills.teach
-    : []
-
-  const learnList = Array.isArray(cardSkills.learn)
-    ? cardSkills.learn
-    : []
-
-  const ratingValue = Math.max(
-    0,
-    Math.min(
-      5,
-      Number(profile.ratingAvg ?? profile.rating ?? 0) || 0
-    )
-  )
-
-  const sessionsCount = Math.max(
-    0,
-    Number(
-      profile.sessionsCompleted ?? profile.sessionsCount ?? 0
-    ) || 0
-  )
-
-  const getSkillName = (skill) =>
-    typeof skill === 'string' ? skill : skill?.name || ''
+  const ratingValue = Math.max(0, Math.min(5, profile.rating || 0))
 
   const renderSkills = (list, variant, highlightedSkills = []) => {
     if (list.length === 0) {
       return <span className="muted">None listed</span>
     }
 
-    return list.map((skill, index) => {
-      const name = getSkillName(skill)
-
-      if (!name) return null
-
-      const key =
-        typeof skill === 'object' && skill?.id
-          ? skill.id
-          : `${variant}-${name}-${index}`
-
-      return (
-        <SkillTag
-          key={key}
-          name={name}
-          variant={variant}
-          highlight={highlightedSkills.includes(name)}
-        />
-      )
-    })
+    return list.map((skill) => (
+      <SkillTag
+        key={skill.id}
+        name={skill.name}
+        variant={variant}
+        highlight={highlightedSkills.includes(skill.name)}
+      />
+    ))
   }
 
   const renderAction = () => {
-    if (connected || relation?.status === 'accepted') {
+    if (relation?.status === 'accepted') {
       return (
         <span className="pill pill--ok">
           <Check size={14} aria-hidden="true" />
@@ -89,10 +46,7 @@ export default function MatchCard({
       )
     }
 
-    if (
-      relation?.status === 'pending' &&
-      relation?.direction === 'outgoing'
-    ) {
+    if (relation?.status === 'pending' && relation.direction === 'outgoing') {
       return (
         <span className="pill pill--wait">
           <Clock size={14} aria-hidden="true" />
@@ -101,18 +55,15 @@ export default function MatchCard({
       )
     }
 
-    if (
-      relation?.status === 'pending' &&
-      relation?.direction === 'incoming'
-    ) {
+    if (relation?.status === 'pending' && relation.direction === 'incoming') {
       return (
         <button
           type="button"
           className="btn btn-primary btn-primary--compact"
           onClick={() => onAccept?.(relation.id)}
-          disabled={busy || !onAccept}
+          disabled={!onAccept}
         >
-          {busy ? 'Accepting...' : 'Accept request'}
+          Accept request
         </button>
       )
     }
@@ -125,11 +76,11 @@ export default function MatchCard({
       <button
         type="button"
         className="btn btn-primary btn-primary--compact"
-        onClick={() => onConnect?.(profile.id || profile)}
-        disabled={busy || !onConnect}
+        onClick={() => onConnect?.(profile.id)}
+        disabled={!onConnect}
       >
         <UserPlus size={15} aria-hidden="true" />
-        {busy ? 'Connecting...' : 'Connect'}
+        Connect
       </button>
     )
   }
@@ -197,7 +148,7 @@ export default function MatchCard({
 
           <div className="tag-row">
             {renderSkills(
-              teachList,
+              profile.skills.teach,
               'teach',
               match?.iLearnFromThem || []
             )}
@@ -211,7 +162,7 @@ export default function MatchCard({
 
           <div className="tag-row">
             {renderSkills(
-              learnList,
+              profile.skills.learn,
               'learn',
               match?.iTeachThem || []
             )}
@@ -227,7 +178,7 @@ export default function MatchCard({
           <span>{ratingValue.toFixed(1)}</span>
 
           <span className="muted">
-            ({sessionsCount} sessions)
+            ({profile.sessionsCount} sessions)
           </span>
         </div>
 

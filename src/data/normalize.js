@@ -1,22 +1,5 @@
 const sid = (v) => String(v)
 
-const initialsOf = (name = '') =>
-  name
-    .split(' ')
-    .filter(Boolean)
-    .map((w) => w[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase() || 'SS'
-
-function badgesFor(sessionsCompleted, ratingAvg) {
-  const badges = []
-  if (sessionsCompleted >= 1) badges.push('First Swap')
-  if (sessionsCompleted >= 10) badges.push('10 Sessions')
-  if (sessionsCompleted >= 1 && ratingAvg >= 4.5) badges.push('Top Rated')
-  return badges
-}
-
 export function normalizeDb(raw) {
   return {
     users: raw.users.map((u) => {
@@ -28,12 +11,10 @@ export function normalizeDb(raw) {
         email: u.email,
         college: u.college || '',
         bio: u.bio || '',
-        avatarInitials: initialsOf(u.name),
         level: u.skill_level,
         availability: u.availability,
         ratingAvg,
         sessionsCompleted,
-        badges: badgesFor(sessionsCompleted, ratingAvg),
       }
     }),
     skills: raw.skills.map((s) => ({ id: sid(s.skill_id), name: s.name })),

@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useApp } from '../AppContext'
 import { useToast } from '../ToastContext'
+import useAction from '../hooks/useAction'
 import {
   computeMatch,
   connectionBetween,
@@ -63,7 +64,7 @@ export default function Profile() {
   const [editing, setEditing] = useState(false)
   const [form, setForm] = useState(null)
   const [saving, setSaving] = useState(false)
-  const [connectionBusy, setConnectionBusy] = useState(false)
+  const { busy: connectionBusy, run } = useAction()
 
   if (!user) {
     return (
@@ -160,41 +161,11 @@ export default function Profile() {
     }
   }
 
-  const handleConnect = async () => {
-    setConnectionBusy(true)
+  const handleConnect = () =>
+    run(() => actions.requestConnection(id), `Connection request sent to ${user.name}.`)
 
-    try {
-      const result = await actions.requestConnection(id)
-
-      if (result.ok) {
-        toast.success(`Connection request sent to ${user.name}.`)
-      } else {
-        toast.error(result.error || 'Failed to send connection request.')
-      }
-    } catch (error) {
-      toast.error(error?.message || 'Unable to send connection request.')
-    } finally {
-      setConnectionBusy(false)
-    }
-  }
-
-  const handleAccept = async () => {
-    setConnectionBusy(true)
-
-    try {
-      const result = await actions.respondToConnection(rel.id, true)
-
-      if (result.ok) {
-        toast.success('Connection request accepted.')
-      } else {
-        toast.error(result.error || 'Unable to accept the request.')
-      }
-    } catch (error) {
-      toast.error(error?.message || 'Unable to accept the request.')
-    } finally {
-      setConnectionBusy(false)
-    }
-  }
+  const handleAccept = () =>
+    run(() => actions.respondToConnection(rel.id, true), 'Connection request accepted.')
 
   const renderConnect = () => {
     if (isMe) {

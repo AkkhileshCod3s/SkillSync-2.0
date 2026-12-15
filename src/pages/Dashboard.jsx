@@ -216,9 +216,7 @@ export default function Dashboard() {
                       </span>
 
                       <h3>
-                        {firstSession.skillName ||
-                          firstSession.skill ||
-                          'Skill session'}
+                        {firstSession.skill || 'Skill session'}
                       </h3>
 
                       <p>
@@ -377,8 +375,8 @@ export default function Dashboard() {
                             {match.mutual.slice(0, 3).map((skill) => (
                               <SkillTag
                                 key={skill}
-                                label={skill}
-                                type="teach"
+                                name={skill}
+                                variant="teach"
                               />
                             ))}
                           </div>

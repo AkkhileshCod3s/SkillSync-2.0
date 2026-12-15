@@ -15,7 +15,6 @@ import {
   Clock,
   Plus,
 } from 'lucide-react'
-import './pages.css'
 
 const LEVELS = ['Beginner', 'Intermediate', 'Advanced']
 

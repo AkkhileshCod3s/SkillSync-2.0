@@ -1,21 +1,16 @@
-
 export default function SkillTag({
-  label,
   name,
-  type,
-  variant,
+  variant = 'teach',
   highlight = false,
   onRemove,
 }) {
-  const text = label || name || 'Unnamed skill';
-  const kind = type || variant || 'teach';
-  const isLearn = kind === 'learn';
+  const text = name || 'Unnamed skill';
 
   return (
     <span
       className={[
         'skill-tag',
-        isLearn ? 'skill-tag--learn' : 'skill-tag--teach',
+        variant === 'learn' ? 'skill-tag--learn' : 'skill-tag--teach',
         highlight ? 'skill-tag--highlight' : '',
         onRemove ? 'skill-tag--removable' : '',
       ]

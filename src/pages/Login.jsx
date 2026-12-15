@@ -1,12 +1,11 @@
 
-import { useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { ArrowRight, GraduationCap, Users } from 'lucide-react'
 import { useApp } from '../AppContext'
 import { Button } from '../components/ui'
 import FormField from '../components/FormField'
-import { validate, required, email } from '../data/validators'
-import './Auth.css'
+import useForm from '../hooks/useForm'
+import { required, email } from '../data/validators'
 
 const RULES = {
   email: [required('Email'), email],
@@ -18,68 +17,17 @@ export default function Login() {
   const navigate = useNavigate()
   const location = useLocation()
 
-  const [form, setForm] = useState({
-    email: '',
-    password: '',
-  })
-  const [errors, setErrors] = useState({})
-  const [serverError, setServerError] = useState('')
-  const [submitting, setSubmitting] = useState(false)
-
   const fromPath = location.state?.from?.pathname
 
-  const setField = (name) => (e) => {
-    const value = e.target.value
-
-    setForm((current) => ({
-      ...current,
-      [name]: value,
-    }))
-
-    if (errors[name]) {
-      setErrors((current) => ({
-        ...current,
-        [name]: '',
-      }))
+  const { form, errors, serverError, submitting, setField, submit } = useForm(
+    { email: '', password: '' },
+    RULES,
+    async (values) => {
+      const res = await actions.login(values)
+      if (res.ok) navigate(fromPath || '/dashboard', { replace: true })
+      return res
     }
-
-    if (serverError) setServerError('')
-  }
-
-  const submit = async (e) => {
-    e.preventDefault()
-
-    if (submitting) return
-
-    setServerError('')
-
-    const found = validate(form, RULES)
-    setErrors(found)
-
-    if (Object.keys(found).length > 0) return
-
-    setSubmitting(true)
-
-    try {
-      const res = await actions.login({
-        email: form.email.trim(),
-        password: form.password,
-      })
-
-      if (!res?.ok) {
-        setServerError(res?.error || 'Invalid email or password.')
-        return
-      }
-
-      navigate(fromPath || '/dashboard', { replace: true })
-    } catch (error) {
-      setServerError(
-        error?.message || 'Something went wrong. Please try again.'
-      )
-    } finally {
-      setSubmitting(false)
-    }
-  }
+  )
 
   return (
     <div className="auth-wrap login-wrap">

@@ -12,8 +12,6 @@ import {
 
 import { Avatar, Stars } from './ui'
 
-import './components.css'
-
 export function formatWhen(iso) {
   if (!iso) return 'Date not available'
 
@@ -70,7 +68,7 @@ export default function SessionCard({
     college: '',
   }
 
-  const skillName = session.skill || session.skillName || 'Skill session'
+  const skillName = session.skill || 'Skill session'
 
   const meetingLink = getSafeMeetingLink(session.meeting_link)
 

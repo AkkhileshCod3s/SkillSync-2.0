@@ -65,34 +65,35 @@ export function AppProvider({ children }) {
     [refresh]
   )
 
+  // signUp / login share the same flow: call Supabase, remember the user, reload.
+  const authenticate = useCallback(
+    async (call) => {
+      try {
+        const { user_id } = await call()
+        setCurrentUserId(String(user_id))
+        await refresh()
+        return { ok: true }
+      } catch (e) {
+        return { ok: false, error: e.message }
+      }
+    },
+    [refresh]
+  )
+
   const actions = useMemo(
     () => ({
-      async signUp({ name, email, password, college }) {
-        try {
-          const { user_id } = await api.signup({
+      signUp: ({ name, email, password, college }) =>
+        authenticate(() =>
+          api.signup({
             name: name.trim(),
             email: email.trim(),
             password,
             college: college.trim() || 'Chitkara University',
           })
-          setCurrentUserId(String(user_id))
-          await refresh()
-          return { ok: true }
-        } catch (e) {
-          return { ok: false, error: e.message }
-        }
-      },
+        ),
 
-      async login({ email, password }) {
-        try {
-          const { user_id } = await api.login({ email: email.trim(), password })
-          setCurrentUserId(String(user_id))
-          await refresh()
-          return { ok: true }
-        } catch (e) {
-          return { ok: false, error: e.message }
-        }
-      },
+      login: ({ email, password }) =>
+        authenticate(() => api.login({ email: email.trim(), password })),
 
       async logout() {
         await api.logout()
@@ -130,7 +131,7 @@ export function AppProvider({ children }) {
 
       reload: refresh,
     }),
-    [run, refresh, db, currentUserId]
+    [run, refresh, authenticate, db, currentUserId]
   )
 
   const value = useMemo(

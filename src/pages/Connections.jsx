@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useApp } from '../AppContext'
-import { useToast } from '../ToastContext'
+import useAction from '../hooks/useAction'
 import { connectionsForUser } from '../data/logic'
 import { Avatar, Button } from '../components/ui'
 import SkillTag from '../components/SkillTag'
@@ -34,10 +34,9 @@ const TABS = [
 
 export default function Connections() {
   const { db, currentUserId, actions } = useApp()
-  const toast = useToast()
+  const { busy, run } = useAction()
 
   const [tab, setTab] = useState('sent')
-  const [processing, setProcessing] = useState(null)
 
   const uid = currentUserId
   const all = connectionsForUser(db, uid)
@@ -68,26 +67,6 @@ export default function Connections() {
     String(connection.requester_id) === String(uid)
       ? connection.receiver
       : connection.requester
-
-  const handle = async (id, action, message) => {
-    if (processing) return
-
-    setProcessing(id)
-
-    try {
-      const result = await action()
-
-      if (result?.ok) {
-        toast.success(message)
-      } else {
-        toast.error(result?.error || 'Something went wrong')
-      }
-    } catch (error) {
-      toast.error(error?.message || 'Unable to complete this action')
-    } finally {
-      setProcessing(null)
-    }
-  }
 
   const emptyContent = {
     sent: {
@@ -267,7 +246,6 @@ export default function Connections() {
 
           {rows.map((connection, index) => {
             const partner = partnerOf(connection)
-            const busy = processing === connection.id
 
             return (
               <Reveal
@@ -284,7 +262,6 @@ export default function Connections() {
                       aria-label={`View ${partner?.name || 'user'} profile`}
                     >
                       <Avatar
-                        initials={partner?.avatarInitials}
                         name={partner?.name}
                         size={54}
                       />
@@ -315,8 +292,8 @@ export default function Connections() {
                         partner.teachSkills.slice(0, 5).map((skill) => (
                           <SkillTag
                             key={skill}
-                            label={skill}
-                            type="teach"
+                            name={skill}
+                            variant="teach"
                           />
                         ))
                       ) : (
@@ -366,8 +343,7 @@ export default function Connections() {
                           variant="primary-compact"
                           disabled={busy}
                           onClick={() =>
-                            handle(
-                              connection.id,
+                            run(
                               () => actions.respondToConnection(connection.id, true),
                               'Request accepted!'
                             )
@@ -381,8 +357,7 @@ export default function Connections() {
                           variant="outline"
                           disabled={busy}
                           onClick={() =>
-                            handle(
-                              connection.id,
+                            run(
                               () => actions.respondToConnection(connection.id, false),
                               'Request declined.'
                             )
@@ -399,8 +374,7 @@ export default function Connections() {
                         variant="outline"
                         disabled={busy}
                         onClick={() =>
-                          handle(
-                            connection.id,
+                          run(
                             () => actions.cancelRequest(connection.id),
                             'Request cancelled.'
                           )

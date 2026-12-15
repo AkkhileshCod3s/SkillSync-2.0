@@ -14,17 +14,6 @@ import { Sk } from './PageSkeleton'
 
 import logoNavbar from '../assets/logo-navbar.png'
 
-export function LogoMark({ size = 32 }) {
-  return (
-    <img
-      src={logoNavbar}
-      alt="SkillSync"
-      width={size}
-      height={size}
-    />
-  )
-}
-
 export default function Navbar() {
   const { db, currentUserId, loading, actions } = useApp()
 
@@ -60,43 +49,25 @@ export default function Navbar() {
     setOpen(false)
   }, [location.pathname])
 
-  // Close menu when clicking outside
+  // Close the mobile menu on outside click or Escape
   useEffect(() => {
     if (!open) return
 
-    const handleOutsideClick = (event) => {
-      if (
-        headerRef.current &&
-        !headerRef.current.contains(event.target)
-      ) {
+    const onOutside = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
         setOpen(false)
       }
     }
-
-    document.addEventListener('pointerdown', handleOutsideClick)
-
-    return () => {
-      document.removeEventListener(
-        'pointerdown',
-        handleOutsideClick
-      )
-    }
-  }, [open])
-
-  // Close menu using Escape key
-  useEffect(() => {
-    if (!open) return
-
-    const handleEscape = (event) => {
-      if (event.key === 'Escape') {
-        setOpen(false)
-      }
+    const onEscape = (event) => {
+      if (event.key === 'Escape') setOpen(false)
     }
 
-    document.addEventListener('keydown', handleEscape)
+    document.addEventListener('pointerdown', onOutside)
+    document.addEventListener('keydown', onEscape)
 
     return () => {
-      document.removeEventListener('keydown', handleEscape)
+      document.removeEventListener('pointerdown', onOutside)
+      document.removeEventListener('keydown', onEscape)
     }
   }, [open])
 
@@ -259,13 +230,13 @@ export default function Navbar() {
               ) : (
                 <div className="nav-mobile__auth">
                   <Link to="/login" onClick={closeMenu}>
-                    <Button variant="outline" block>
+                    <Button variant="outline">
                       Log in
                     </Button>
                   </Link>
 
                   <Link to="/signup" onClick={closeMenu}>
-                    <Button variant="primary" block arrow>
+                    <Button variant="primary" arrow>
                       Sign up
                     </Button>
                   </Link>

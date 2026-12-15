@@ -70,8 +70,6 @@ export function computeMatch(db, meId, otherId) {
   }
 }
 
-export const matchScore = computeMatch
-
 export function connectionBetween(db, meId, otherId) {
   const reqs = getConnections(db)
   const m = String(meId)
@@ -107,24 +105,6 @@ export function acceptedPartners(db, userId) {
     .filter((x) => x.partner)
 }
 
-export function incomingRequests(db, userId) {
-  const reqs = getConnections(db)
-  const uid = String(userId)
-  return reqs
-    .filter((r) => r.status === 'pending' && String(r.receiver_id) === uid)
-    .map((r) => ({ request: r, from: userById(db, r.requester_id) }))
-    .filter((x) => x.from)
-}
-
-export function outgoingRequests(db, userId) {
-  const reqs = getConnections(db)
-  const uid = String(userId)
-  return reqs
-    .filter((r) => r.status === 'pending' && String(r.requester_id) === uid)
-    .map((r) => ({ request: r, to: userById(db, r.receiver_id) }))
-    .filter((x) => x.to)
-}
-
 export function buildSessionRows(db, userId) {
   const sessions = db?.sessions || []
   const reviews = db?.reviews || []
@@ -142,7 +122,6 @@ export function buildSessionRows(db, userId) {
         ...s,
         partner,
         skill: skillName,
-        skillName,
         myReview,
       }
     })
@@ -184,17 +163,7 @@ export function allSkillNames(db) {
 
 export function buildUserProfiles(db) {
   if (!db || !db.users) return []
-  return db.users.map((user) => {
-    const skills = skillsForUser(db, user.id)
-    return {
-      ...user,
-      skills,
-      teachSkills: (skills.teach || []).map((s) => s.name),
-      learnSkills: (skills.learn || []).map((s) => s.name),
-      rating: Number(user.ratingAvg ?? user.rating ?? 0),
-      sessionsCount: Number(user.sessionsCompleted ?? user.sessionsCount ?? 0),
-    }
-  })
+  return db.users.map((user) => userById(db, user.id))
 }
 
 export function uniqueValues(items = [], key) {
@@ -203,39 +172,18 @@ export function uniqueValues(items = [], key) {
   return [...new Set(values)].sort()
 }
 
-export function filterProfiles(arg1, arg2, arg3) {
-  let profiles = Array.isArray(arg1) ? arg1 : Array.isArray(arg2) ? arg2 : []
-  let filters = (arg3 && typeof arg3 === 'object')
-    ? arg3
-    : (arg2 && typeof arg2 === 'object' && !Array.isArray(arg2))
-    ? arg2
-    : (arg1 && typeof arg1 === 'object' && !Array.isArray(arg1))
-    ? arg1
-    : {}
-
-  const { query = '', skill = '', level = '', availability = '', college = '', mutualOnly = false } = filters
-
-  const q = (query || '').trim().toLowerCase()
-  const sk = (skill || '').trim().toLowerCase()
+export function filterProfiles(profiles, filters = {}) {
+  const { skill = '', level = '', availability = '', college = '' } = filters
+  const sk = skill.trim().toLowerCase()
 
   return profiles.filter((p) => {
-    if (mutualOnly && !p.match?.perfect) return false
-    if (level && level !== 'All' && p.level !== level) return false
+    if (level && p.level !== level) return false
     if (availability && p.availability !== availability) return false
     if (college && p.college !== college) return false
 
-    const teachNames = (p.skills?.teach || []).map((s) => s.name.toLowerCase())
-    const learnNames = (p.skills?.learn || []).map((s) => s.name.toLowerCase())
-    const allSkills = [...teachNames, ...learnNames]
-
-    if (sk && !allSkills.some((name) => name.includes(sk))) return false
-
-    if (q) {
-      const hay = [p.name, p.college, p.bio, p.level, ...allSkills]
-        .filter(Boolean)
-        .join(' ')
-        .toLowerCase()
-      if (!hay.includes(q)) return false
+    if (sk) {
+      const allSkills = [...(p.skills?.teach || []), ...(p.skills?.learn || [])]
+      if (!allSkills.some((s) => s.name.toLowerCase().includes(sk))) return false
     }
 
     return true

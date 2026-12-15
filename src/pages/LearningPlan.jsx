@@ -1,7 +1,7 @@
 
 import { useState } from 'react'
 import { useApp } from '../AppContext'
-import { useToast } from '../ToastContext'
+import useAction from '../hooks/useAction'
 import { planForUser } from '../data/logic'
 import { Button, ProgressBar } from '../components/ui'
 import Reveal from '../components/Reveal'
@@ -15,13 +15,12 @@ import {
 
 export default function LearningPlan() {
   const { db, currentUserId, actions } = useApp()
-  const toast = useToast()
+  const { busy: adding, run } = useAction()
 
   const uid = currentUserId || (db.users[0]?.id || '1')
   const { plan, milestones } = planForUser(db, uid)
 
   const [newMilestone, setNewMilestone] = useState('')
-  const [adding, setAdding] = useState(false)
 
   const done = milestones.filter((milestone) => milestone.done).length
   const total = milestones.length
@@ -32,41 +31,15 @@ export default function LearningPlan() {
     event.preventDefault()
 
     const description = newMilestone.trim()
+    if (!description) return
 
-    if (!description || adding) return
-
-    setAdding(true)
-
-    try {
-      const result = await actions.addMilestone(description)
-
-      if (result?.ok) {
-        setNewMilestone('')
-      } else {
-        toast.error(result?.error || 'Unable to add milestone.')
-      }
-    } catch (error) {
-      toast.error(error?.message || 'Unable to add milestone.')
-    } finally {
-      setAdding(false)
-    }
+    const res = await run(() => actions.addMilestone(description))
+    if (res?.ok) setNewMilestone('')
   }
 
-  const toggle = async (id) => {
-    try {
-      await actions.toggleMilestone(id)
-    } catch (error) {
-      toast.error(error?.message || 'Unable to update milestone.')
-    }
-  }
+  const toggle = (id) => run(() => actions.toggleMilestone(id))
 
-  const remove = async (id) => {
-    try {
-      await actions.removeMilestone(id)
-    } catch (error) {
-      toast.error(error?.message || 'Unable to remove milestone.')
-    }
-  }
+  const remove = (id) => run(() => actions.removeMilestone(id))
 
   return (
     <main className="sec sec--cream learning-plan-page">

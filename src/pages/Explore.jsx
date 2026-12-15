@@ -2,9 +2,10 @@
 import { useMemo, useState } from 'react'
 import { useApp } from '../AppContext'
 import { useToast } from '../ToastContext'
+import useAction from '../hooks/useAction'
 import {
   buildUserProfiles,
-  matchScore,
+  computeMatch,
   connectionBetween,
   filterProfiles,
   uniqueValues,
@@ -32,6 +33,7 @@ const EMPTY_FILTERS = {
 export default function Explore() {
   const { db, currentUserId, actions } = useApp()
   const toast = useToast()
+  const { run } = useAction()
 
   const profiles = useMemo(() => buildUserProfiles(db), [db])
 
@@ -50,7 +52,7 @@ export default function Explore() {
       (profile) => String(profile.id) !== String(currentUserId)
     )
 
-    const filtered = filterProfiles(db, others, {
+    const filtered = filterProfiles(others, {
       skill: debouncedSkill,
       level: filters.level,
       availability: filters.availability,
@@ -60,7 +62,7 @@ export default function Explore() {
     const withMatch = filtered.map((profile) => ({
       profile,
       match: currentUserId
-        ? matchScore(db, currentUserId, profile.id)
+        ? computeMatch(db, currentUserId, profile.id)
         : null,
     }))
 
@@ -101,38 +103,16 @@ export default function Explore() {
     setVisible(PAGE_SIZE)
   }
 
-  const handleConnect = async (profile) => {
+  const handleConnect = (profile) => {
     if (!currentUserId) {
       toast.error('Please log in or sign up to send a connection request!')
       return
     }
-
-    try {
-      const result = await actions.requestConnection(profile.id)
-
-      if (result.ok) {
-        toast.success(`Request sent to ${profile.name}!`)
-      } else {
-        toast.error(result.error)
-      }
-    } catch (error) {
-      toast.error(error?.message || 'Unable to send request. Please try again.')
-    }
+    run(() => actions.requestConnection(profile.id), `Request sent to ${profile.name}!`)
   }
 
-  const handleAccept = async (id) => {
-    try {
-      const result = await actions.respondToConnection(id, true)
-
-      if (result?.ok) {
-        toast.success('Connection request accepted!')
-      } else {
-        toast.error(result?.error || 'Unable to accept request.')
-      }
-    } catch (error) {
-      toast.error(error?.message || 'Unable to accept request.')
-    }
-  }
+  const handleAccept = (id) =>
+    run(() => actions.respondToConnection(id, true), 'Connection request accepted!')
 
   const relationOf = (profile) => {
     if (!currentUserId) return null

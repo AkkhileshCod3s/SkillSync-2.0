@@ -1,12 +1,11 @@
 
-import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, GraduationCap, ShieldCheck } from 'lucide-react'
 import { useApp } from '../AppContext'
 import { Button } from '../components/ui'
 import FormField from '../components/FormField'
-import { validate, required, email, minLength } from '../data/validators'
-import './Auth.css'
+import useForm from '../hooks/useForm'
+import { required, email, minLength } from '../data/validators'
 
 const RULES = {
   name: [required('Name')],
@@ -18,63 +17,15 @@ export default function Signup() {
   const { actions } = useApp()
   const navigate = useNavigate()
 
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    password: '',
-    college: '',
-  })
-  const [errors, setErrors] = useState({})
-  const [serverError, setServerError] = useState('')
-  const [submitting, setSubmitting] = useState(false)
-
-  const setField = (name) => (e) => {
-    const value = e.target.value
-
-    setForm((current) => ({ ...current, [name]: value }))
-
-    if (errors[name]) {
-      setErrors((current) => ({ ...current, [name]: '' }))
+  const { form, errors, serverError, submitting, setField, submit } = useForm(
+    { name: '', email: '', password: '', college: '' },
+    RULES,
+    async (values) => {
+      const res = await actions.signUp(values)
+      if (res.ok) navigate('/profile-setup')
+      return res
     }
-
-    if (serverError) setServerError('')
-  }
-
-  const submit = async (e) => {
-    e.preventDefault()
-    if (submitting) return
-
-    setServerError('')
-
-    const found = validate(form, RULES)
-    setErrors(found)
-
-    if (Object.keys(found).length > 0) return
-
-    setSubmitting(true)
-
-    try {
-      const res = await actions.signUp({
-        ...form,
-        name: form.name.trim(),
-        email: form.email.trim(),
-        college: form.college.trim(),
-      })
-
-      if (!res?.ok) {
-        setServerError(res?.error || 'Failed to create account. Please try again.')
-        return
-      }
-
-      navigate('/profile-setup')
-    } catch (error) {
-      setServerError(
-        error?.message || 'Something went wrong. Please try again.'
-      )
-    } finally {
-      setSubmitting(false)
-    }
-  }
+  )
 
   return (
     <div className="auth-wrap signup-wrap">

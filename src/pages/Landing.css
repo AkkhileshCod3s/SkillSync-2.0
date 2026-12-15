@@ -39,7 +39,7 @@
   background-size: 24px 24px;
 }
 
-.hero > *:not(.sketch):not(.hero__arc) {
+.hero > * {
   position: relative;
   z-index: 2;
 }
@@ -86,74 +86,6 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-/* ===================== DECORATIVE SKETCHES ===================== */
-
-.sketch {
-  position: absolute;
-  z-index: 0;
-  display: block;
-  width: 120px;
-  height: 120px;
-  color: var(--color-black);
-  opacity: 0.3;
-  pointer-events: none;
-}
-
-.sketch--swap {
-  top: var(--spacing-32);
-  left: 2%;
-  width: 130px;
-  height: 65px;
-}
-
-.sketch--star {
-  top: var(--spacing-24);
-  right: 3%;
-  width: 64px;
-  height: 64px;
-}
-
-.sketch--squiggle {
-  bottom: var(--spacing-24);
-  left: 50%;
-  width: 160px;
-  height: 24px;
-  transform: translateX(-50%);
-}
-
-.sketch--bulb {
-  bottom: var(--spacing-16);
-  left: 2%;
-  width: 56px;
-  height: 72px;
-  transform: rotate(-8deg);
-}
-
-.sketch--book {
-  right: 3%;
-  bottom: var(--spacing-16);
-  width: 80px;
-  height: 62px;
-  transform: rotate(6deg);
-}
-
-.sketch--squiggle2 {
-  right: 22%;
-  bottom: 0;
-  width: 90px;
-  height: 16px;
-  transform: rotate(4deg);
-  opacity: 0.15;
-}
-
-.sketch--loop {
-  top: 55%;
-  left: 1.5%;
-  width: 52px;
-  height: 52px;
-  transform: rotate(-10deg);
 }
 
 /* ===================== HERO ARC ===================== */
@@ -457,10 +389,6 @@
 }
 
 @media (max-width: 900px) {
-  .sketch {
-    display: none;
-  }
-
   .perfect-match {
     padding: var(--spacing-32);
   }

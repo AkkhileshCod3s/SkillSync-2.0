@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react'
 import { useApp } from '../AppContext'
 import { useToast } from '../ToastContext'
+import useAction from '../hooks/useAction'
 import {
   buildSessionRows,
   acceptedPartners,
@@ -19,7 +20,6 @@ import {
   CalendarDays,
   X,
 } from 'lucide-react'
-import './pages.css'
 
 // Current local date/time in datetime-local input format.
 const nowLocal = () => {
@@ -62,8 +62,10 @@ export default function Sessions() {
   const [reviewFor, setReviewFor] = useState(null)
   const [rating, setRating] = useState(0)
   const [comment, setComment] = useState('')
-  const [isScheduling, setIsScheduling] = useState(false)
-  const [isSubmittingReview, setIsSubmittingReview] = useState(false)
+
+  const { busy: isScheduling, run: runSchedule } = useAction()
+  const { busy: isSubmittingReview, run: runReview } = useAction()
+  const { run: runSession } = useAction()
 
   const selectedPartnerSkills = useMemo(() => {
     if (!form.connectionId) return db.skills
@@ -105,31 +107,18 @@ export default function Sessions() {
 
     const partner = userById(db, form.connectionId)
 
-    setIsScheduling(true)
+    const res = await runSchedule(
+      () =>
+        actions.scheduleSession({
+          partnerId: form.connectionId,
+          skillId: form.skillId,
+          scheduledAt: form.scheduledAt,
+        }),
+      `Session scheduled with ${partner?.name || 'partner'}!`
+    )
 
-    try {
-      const res = await actions.scheduleSession({
-        partnerId: form.connectionId,
-        skillId: form.skillId,
-        scheduledAt: form.scheduledAt,
-      })
-
-      if (!res.ok) {
-        toast.error(res.error)
-        return
-      }
-
-      toast.success(`Session scheduled with ${partner?.name || 'partner'}!`)
-
-      setForm({
-        connectionId: '',
-        skillId: '',
-        scheduledAt: '',
-      })
-    } catch (error) {
-      toast.error(error?.message || 'Unable to schedule the session.')
-    } finally {
-      setIsScheduling(false)
+    if (res?.ok) {
+      setForm({ connectionId: '', skillId: '', scheduledAt: '' })
     }
   }
 
@@ -141,61 +130,30 @@ export default function Sessions() {
       return
     }
 
-    setIsSubmittingReview(true)
+    const res = await runReview(
+      () =>
+        actions.submitReview({
+          sessionId: reviewFor.id,
+          revieweeId: reviewFor.partner.id,
+          rating,
+          comment: comment.trim(),
+        }),
+      'Review submitted — thanks!'
+    )
 
-    try {
-      const res = await actions.submitReview({
-        sessionId: reviewFor.id,
-        revieweeId: reviewFor.partner.id,
-        rating,
-        comment: comment.trim(),
-      })
-
-      if (!res.ok) {
-        toast.error(res.error)
-        return
-      }
-
+    if (res?.ok) {
       setReviewFor(null)
       setRating(0)
       setComment('')
-
-      toast.success('Review submitted — thanks!')
-    } catch (error) {
-      toast.error(error?.message || 'Unable to submit your review.')
-    } finally {
-      setIsSubmittingReview(false)
     }
   }
 
-  const handleComplete = async (id) => {
-    try {
-      const res = await actions.completeSession(id)
+  const handleComplete = (id) =>
+    runSession(() => actions.completeSession(id), 'Session marked complete. Leave a review!')
 
-      if (res.ok) {
-        toast.success('Session marked complete. Leave a review!')
-      } else {
-        toast.error(res.error)
-      }
-    } catch (error) {
-      toast.error(error?.message || 'Unable to update this session.')
-    }
-  }
-
-  const handleCancel = async (id) => {
+  const handleCancel = (id) => {
     if (!window.confirm('Cancel this session?')) return
-
-    try {
-      const res = await actions.cancelSession(id)
-
-      if (res.ok) {
-        toast.success('Session cancelled.')
-      } else {
-        toast.error(res.error)
-      }
-    } catch (error) {
-      toast.error(error?.message || 'Unable to cancel this session.')
-    }
+    runSession(() => actions.cancelSession(id), 'Session cancelled.')
   }
 
   return (

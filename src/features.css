@@ -712,7 +712,6 @@
   color: var(--color-black);
 }
 
-.chat__status,
 .chat__error {
   margin: auto;
   text-align: center;
@@ -1269,22 +1268,6 @@
 
 .leaderboard-empty-link:hover {
   text-decoration: underline;
-}
-
-.leaderboard-loader {
-  width: 30px;
-  height: 30px;
-  margin-bottom: 13px;
-  border: 3px solid rgba(67, 143, 134, 0.18);
-  border-top-color: var(--color-teal, #438f86);
-  border-radius: 50%;
-  animation: leaderboard-spin 0.8s linear infinite;
-}
-
-@keyframes leaderboard-spin {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 /* Tablet */
