@@ -18,7 +18,7 @@
   --color-text: #242424;
   --color-muted-gray: #77736c;
   --color-text-muted: var(--color-muted-gray);
-  --color-white: #ffffff;
+  --color-white: #fffdf6;
 
   /* Borders */
   --color-hairline: #e5dfd0;
@@ -31,8 +31,8 @@
 
   /* Status Colors */
   --color-success: #397b54;
-  --color-danger: #b84c4c;
-  --color-warning: #b78126;
+  --color-danger: #ad4545;
+  --color-warning: #9a6b1f;
 
   /* Typography */
   --font-serif-display: "Instrument Serif", Georgia, serif;
@@ -417,7 +417,7 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: #9d7bc2;
+  border-color: #765a98;
   box-shadow: 0 0 0 3px rgba(220, 198, 245, 0.35);
 }
 
@@ -437,7 +437,7 @@ input[type="checkbox"],
 input[type="radio"] {
   width: auto;
   min-height: auto;
-  accent-color: #9d78c2;
+  accent-color: #765a98;
 }
 
 input[type="date"],
@@ -484,9 +484,9 @@ input[type="time"] {
 .sec--black input,
 .sec--black select,
 .sec--black textarea {
-  background: #202020;
+  background: #211f1c;
   color: var(--color-cream);
-  border-color: #444;
+  border-color: #343230;
 }
 
 .sec--black input::placeholder,
@@ -498,8 +498,8 @@ input[type="time"] {
 .sec--black .sticky-card--mint,
 .sec--black .sticky-card--teal,
 .sec--black .sticky-card--blush {
-  background: #202020;
-  border-color: #444;
+  background: #211f1c;
+  border-color: #343230;
 }
 
 /* =========================================================

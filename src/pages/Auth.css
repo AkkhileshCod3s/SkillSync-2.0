@@ -16,7 +16,7 @@
   width: 100%;
   max-width: 460px;
   padding: 40px;
-  background: #fffdf7;
+  background: #fffdf6;
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-cards);
   box-shadow: var(--shadow-subtle);
@@ -74,7 +74,7 @@
   border: 1px solid var(--color-hairline);
   border-radius: 12px;
   outline: none;
-  background: #fff;
+  background: #fffdf6;
   color: var(--color-black);
   font-family: var(--font-sans);
   font-size: var(--text-body);
@@ -85,7 +85,7 @@
 }
 
 .field input::placeholder {
-  color: #999;
+  color: #99948b;
 }
 
 .field input:focus {
@@ -94,7 +94,7 @@
 }
 
 .field input:disabled {
-  background: #f0eee8;
+  background: #f7f2df;
   cursor: not-allowed;
 }
 
@@ -116,14 +116,14 @@
 
 .field--invalid input,
 .field input.input--error {
-  border-color: #c94b4b;
-  background: #fffafa;
+  border-color: #ad4545;
+  background: #f9e9e7;
 }
 
 .field--invalid input:focus,
 .field input.input--error:focus {
-  border-color: #c94b4b;
-  box-shadow: 0 0 0 3px rgba(201, 75, 75, 0.12);
+  border-color: #ad4545;
+  box-shadow: 0 0 0 3px rgba(173, 69, 69, 0.12);
 }
 
 /* =========================================
@@ -177,7 +177,7 @@
 }
 
 .auth-card__foot a:hover {
-  color: #76529b;
+  color: #765a98;
 }
 
 /* =========================================
@@ -236,7 +236,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #766092;
+  color: #765a98;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -255,7 +255,7 @@
 .signup-intro > p,
 .login-intro > p {
   max-width: 390px;
-  color: var(--color-muted-gray, #707070);
+  color: var(--color-muted-gray, #77736c);
   font-size: 1rem;
   line-height: 1.8;
 }
@@ -312,8 +312,8 @@
 .signup-card .field input:focus,
 .login-card .field input:focus {
   outline: none;
-  border-color: #a98bc9;
-  box-shadow: 0 0 0 3px rgba(169, 139, 201, 0.16);
+  border-color: #765a98;
+  box-shadow: 0 0 0 3px rgba(118, 90, 152, 0.16);
 }
 
 .signup-card .password-wrap,
@@ -352,7 +352,7 @@
 ========================================= */
 
 .signup-intro h2 span {
-  color: #9574ba;
+  color: #765a98;
 }
 
 .signup-benefits {
@@ -374,18 +374,18 @@
   display: grid;
   place-items: center;
   border-radius: 14px;
-  background: #eee5f8;
+  background: #eee3fa;
   color: #765a98;
 }
 
 .signup-benefit:nth-child(2) .signup-benefit__icon {
-  background: #e1f1e9;
-  color: #3d8064;
+  background: #eaf3ec;
+  color: #397b54;
 }
 
 .signup-benefit:nth-child(3) .signup-benefit__icon {
-  background: #f8e8e8;
-  color: #a66d75;
+  background: #f9e9e7;
+  color: #ad4545;
 }
 
 .signup-benefit strong,
@@ -394,14 +394,14 @@
 }
 
 .signup-benefit strong {
-  color: #292929;
+  color: #242424;
   font-size: 14px;
   font-weight: 700;
 }
 
 .signup-benefit small {
   margin-top: 4px;
-  color: #777;
+  color: #77736c;
   font-size: 12px;
   line-height: 1.5;
 }
@@ -411,7 +411,7 @@
 }
 
 .signup-card .field input.input--error {
-  border-color: #dc7777;
+  border-color: #d99a9a;
 }
 
 .signup-password-note {
@@ -419,12 +419,12 @@
   align-items: center;
   gap: 7px;
   margin: -2px 0 12px;
-  color: #777;
+  color: #77736c;
   font-size: 12px;
 }
 
 .signup-password-note svg {
-  color: #6c987e;
+  color: #397b54;
   flex: 0 0 auto;
 }
 
@@ -433,7 +433,7 @@
 }
 
 .signup-footer a {
-  color: #795d9c;
+  color: #765a98;
   text-decoration: none;
 }
 
@@ -443,7 +443,7 @@
 
 .signup-terms {
   margin: 16px 0 0;
-  color: #929292;
+  color: #77736c;
   font-size: 11px;
   line-height: 1.6;
   text-align: center;
@@ -460,7 +460,7 @@
 
 .login-intro h2 span {
   display: block;
-  color: #9574ba;
+  color: #765a98;
 }
 
 .login-highlight {
@@ -481,7 +481,7 @@
   display: grid;
   place-items: center;
   border-radius: 14px;
-  background: #eee5f8;
+  background: #eee3fa;
   color: #765a98;
 }
 
@@ -491,13 +491,13 @@
 }
 
 .login-highlight strong {
-  color: #292929;
+  color: #242424;
   font-size: 13px;
 }
 
 .login-highlight span {
   margin-top: 5px;
-  color: #777;
+  color: #77736c;
   font-size: 12px;
   line-height: 1.5;
 }
@@ -507,12 +507,12 @@
   align-items: center;
   gap: 9px;
   margin-top: 20px;
-  color: #777;
+  color: #77736c;
   font-size: 13px;
 }
 
 .login-community svg {
-  color: #8a70a7;
+  color: #765a98;
 }
 
 .login-card .field {
@@ -539,7 +539,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: #795d9c;
+  color: #765a98;
   font-weight: 700;
   text-decoration: none;
 }
@@ -550,7 +550,7 @@
 
 .login-privacy {
   margin: 16px 0 0;
-  color: #929292;
+  color: #77736c;
   font-size: 11px;
   line-height: 1.6;
   text-align: center;

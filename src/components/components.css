@@ -82,7 +82,7 @@
 }
 
 .nav__link--active {
-  background: #e9e0c9;
+  background: #ece4cf;
   font-weight: 650;
 }
 
@@ -208,7 +208,7 @@
   height: 48px;
   flex-shrink: 0;
 
-  background: #e9e2ce;
+  background: #ece4cf;
   color: var(--color-black, #171717);
   border-radius: 50%;
 
@@ -280,7 +280,7 @@
   border-color: var(--color-lavender-accent);
   background: var(--color-lavender-accent);
   color: var(--color-black);
-  box-shadow: 0 2px 8px rgba(160, 120, 210, 0.16);
+  box-shadow: 0 2px 8px rgba(118, 90, 152, 0.16);
 }
 
 /* Dark section compatibility */
@@ -468,7 +468,7 @@
   margin: 0;
   min-height: 42px;
 
-  color: #555148;
+  color: #49443b;
   font-size: 13px;
   line-height: 1.65;
 
@@ -576,7 +576,7 @@
   min-height: 30px;
   padding: 6px 11px;
 
-  background: #f0ebdf;
+  background: #ece4cf;
   color: var(--color-black, #171717);
   border: 1px solid var(--color-hairline, #e5dfd0);
   border-radius: 999px;
@@ -587,14 +587,14 @@
 }
 
 .pill--ok {
-  background: #e4f1e5;
-  border-color: #c5dfc8;
-  color: #316b42;
+  background: #eaf3ec;
+  border-color: #cfe0d3;
+  color: #2e5f43;
 }
 
 .pill--wait {
   background: var(--color-lavender-soft, #eee3fa);
-  border-color: #dfd0ee;
+  border-color: #dcc6f5;
   color: #624a7b;
 }
 
@@ -633,8 +633,8 @@
 }
 
 .btn--ghost:hover {
-  color: #a43e3e;
-  background: #f8e9e7;
+  color: #ad4545;
+  background: #f9e9e7;
 }
 
 /* =========================================================
@@ -679,7 +679,7 @@
 .sec--black .match-card__bio,
 .sec--black .match-card__meta,
 .sec--black .session-card__when {
-  color: #c0b9ab;
+  color: #a8a298;
 }
 
 /* =========================================================
@@ -848,7 +848,7 @@
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #292929;
+  background: #262420;
   box-shadow: var(--shadow-subtle);
 }
 
@@ -882,9 +882,9 @@
 }
 
 .btn-pastel--blush {
-  background: #f4e1df;
+  background: #f9e9e7;
   color: var(--color-black);
-  border: 1px solid #f4e1df;
+  border: 1px solid #f9e9e7;
 }
 
 .btn-pastel--mint:hover,
@@ -939,7 +939,7 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  color: #b7791f;
+  color: #9a6b1f;
   line-height: 1;
   flex-shrink: 0;
 }
@@ -1203,7 +1203,7 @@
 .bell__head {
   padding: 18px;
   border-bottom: 1px solid var(--color-hairline);
-  background: #fffdf7;
+  background: #fffdf6;
 }
 
 /* Mark all as read */
@@ -1239,7 +1239,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #8056aa;
+  background: #765a98;
   content: "";
 }
 
@@ -1322,7 +1322,7 @@
   padding: 22px;
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-cards);
-  background: #fffdf7;
+  background: #fffdf6;
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
@@ -1382,7 +1382,7 @@
 }
 
 .session-card__partner:hover {
-  color: #76529b;
+  color: #765a98;
 }
 
 .session-card__when {
@@ -1426,9 +1426,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #fff0ee;
-  color: #b42318;
-  border-color: rgba(180, 35, 24, 0.2);
+  background: #f9e9e7;
+  color: #ad4545;
+  border-color: rgba(173, 69, 69, 0.2);
 }
 
 .session-card__right button:disabled {

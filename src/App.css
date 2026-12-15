@@ -257,8 +257,8 @@ textarea:hover:not(:focus):not(:disabled) {
 
 .app-banner--error {
   color: #8f2929;
-  background: #fae8e5;
-  border-bottom-color: #edc8c3;
+  background: #f9e9e7;
+  border-bottom-color: #ecc9c4;
 }
 
 /* =========================================================
@@ -269,7 +269,7 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #9470ba;
+  outline: 2px solid #765a98;
   outline-offset: 3px;
 }
 
