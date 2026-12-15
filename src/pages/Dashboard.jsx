@@ -27,7 +27,10 @@ import {
   CheckCircle2,
   Clock3,
   GraduationCap,
-} from 'lucide-react'
+  Sparkles,
+  Sparkle,
+  Asterisk,
+} from '../assets/icons'
 
 export default function Dashboard() {
   const { db, currentUserId } = useApp()
@@ -100,7 +103,9 @@ export default function Dashboard() {
 
                 <h1>
                   Hey, {user?.name?.split(' ')[0] || 'there'}
-                  <span className="dashboard-wave"> 👋</span>
+                  <span className="dashboard-wave">
+                    <Sparkles size="1em" aria-hidden="true" />
+                  </span>
                 </h1>
 
                 <p>
@@ -114,10 +119,10 @@ export default function Dashboard() {
                   <GraduationCap size={43} />
                 </div>
                 <span className="dashboard-welcome__spark dashboard-welcome__spark--one">
-                  ✦
+                  <Sparkle size="1em" />
                 </span>
                 <span className="dashboard-welcome__spark dashboard-welcome__spark--two">
-                  ✳
+                  <Asterisk size="1em" />
                 </span>
               </div>
             </header>

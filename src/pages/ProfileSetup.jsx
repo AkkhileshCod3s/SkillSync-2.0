@@ -14,7 +14,7 @@ import {
   UserRound,
   Clock,
   Plus,
-} from 'lucide-react'
+} from '../assets/icons'
 
 const LEVELS = ['Beginner', 'Intermediate', 'Advanced']
 

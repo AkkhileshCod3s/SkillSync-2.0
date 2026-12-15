@@ -2,7 +2,7 @@
 import { useLocation, Link } from 'react-router-dom';
 import { useApp } from '../AppContext';
 import { Button, TaglineBadge } from './ui';
-import { Lock } from 'lucide-react';
+import { Lock } from '../assets/icons';
 
 export default function ProtectedRoute({ children }) {
   const { currentUserId } = useApp();

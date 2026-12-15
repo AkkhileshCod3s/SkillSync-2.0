@@ -1,3 +1,5 @@
+import { X } from '../assets/icons'
+
 export default function SkillTag({
   name,
   variant = 'teach',
@@ -27,7 +29,7 @@ export default function SkillTag({
           title={`Remove ${text}`}
           onClick={onRemove}
         >
-          <span aria-hidden="true">×</span>
+          <X size={12} aria-hidden="true" />
         </button>
       )}
     </span>

@@ -1,4 +1,5 @@
 import { Component } from 'react';
+import { RotateCw } from '../assets/icons';
 export default class ErrorBoundary extends Component {
   state = {
     hasError: false,
@@ -53,7 +54,7 @@ export default class ErrorBoundary extends Component {
             onClick={this.handleReload}
           >
             Reload page
-            <span aria-hidden="true">↗</span>
+            <RotateCw size={16} aria-hidden="true" />
           </button>
         </div>
       </section>

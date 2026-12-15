@@ -19,7 +19,7 @@ import {
   Users,
   CalendarDays,
   X,
-} from 'lucide-react'
+} from '../assets/icons'
 
 // Current local date/time in datetime-local input format.
 const nowLocal = () => {

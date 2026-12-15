@@ -1,7 +1,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { Send, MessageCircle } from 'lucide-react';
+import { Send, MessageCircle } from '../assets/icons';
 
 import { api } from '../api';
 import { useApp } from '../AppContext';

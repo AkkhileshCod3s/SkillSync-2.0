@@ -1,5 +1,6 @@
 
 import { useMemo, useState } from 'react'
+import { Search } from '../assets/icons'
 import { useApp } from '../AppContext'
 import { useToast } from '../ToastContext'
 import useAction from '../hooks/useAction'
@@ -309,7 +310,7 @@ export default function Explore() {
           ) : (
             <div className="explore-empty">
               <div className="explore-empty__icon" aria-hidden="true">
-                <span>⌕</span>
+                <Search size="1em" />
               </div>
 
               <h3>No profiles found</h3>

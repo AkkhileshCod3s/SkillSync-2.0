@@ -1,6 +1,7 @@
 
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Sparkles, ArrowRight } from '../assets/icons'
 import { api } from '../api'
 import useAsync from '../hooks/useAsync'
 import { Avatar, Stars } from '../components/ui'
@@ -141,14 +142,14 @@ export default function Leaderboard() {
 
         {!loading && !error && rows.length === 0 && (
           <div className="leaderboard-state">
-            <span className="leaderboard-state__icon">✦</span>
+            <span className="leaderboard-state__icon"><Sparkles size="1em" /></span>
             <h3>No rankings yet</h3>
             <p>
               No completed sessions yet. Start sharing your skills to appear
               on the leaderboard!
             </p>
             <Link to="/explore" className="leaderboard-empty-link">
-              Explore learners <span aria-hidden="true">→</span>
+              Explore learners <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </div>
         )}
@@ -254,7 +255,7 @@ export default function Leaderboard() {
                         className="leaderboard-row__view"
                         aria-label={`View ${person.name}'s profile`}
                       >
-                        →
+                        <ArrowRight size={16} aria-hidden="true" />
                       </Link>
                     </li>
                   )

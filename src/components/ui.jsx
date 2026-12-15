@@ -1,6 +1,6 @@
 
 import { useEffect } from 'react'
-import { Wrench, Star, X } from 'lucide-react'
+import { Wrench, Star, X, ArrowRight } from '../assets/icons'
 
 export function Button({
   variant = 'primary',
@@ -25,7 +25,7 @@ export function Button({
       className={`${buttonClass} ${className}`.trim()}
       {...rest}
     >
-      {arrow && <span aria-hidden="true">→ </span>}
+      {arrow && <ArrowRight size={16} aria-hidden="true" />}
       {children}
     </button>
   )

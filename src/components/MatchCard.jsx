@@ -5,7 +5,7 @@ import {
   Check,
   Clock,
   UserPlus,
-} from 'lucide-react'
+} from '../assets/icons'
 
 import { Avatar, Stars } from './ui'
 import SkillTag from './SkillTag'

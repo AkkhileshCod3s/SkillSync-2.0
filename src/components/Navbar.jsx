@@ -7,6 +7,8 @@ import {
   useNavigate,
 } from 'react-router-dom'
 
+import { Menu, X } from '../assets/icons'
+
 import { useApp } from '../AppContext'
 import { Button } from './ui'
 import NotificationBell from './NotificationBell'
@@ -188,7 +190,7 @@ export default function Navbar() {
           aria-controls="nav-mobile-menu"
           onClick={() => setOpen((previous) => !previous)}
         >
-          {open ? '✕' : '☰'}
+          {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </nav>
 

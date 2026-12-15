@@ -1,6 +1,6 @@
 
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { ArrowRight, GraduationCap, Users } from 'lucide-react'
+import { ArrowRight, GraduationCap, Users } from '../assets/icons'
 import { useApp } from '../AppContext'
 import { Button } from '../components/ui'
 import FormField from '../components/FormField'

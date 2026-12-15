@@ -28,7 +28,7 @@ import {
   X,
   MessageSquareText,
   ArrowLeft,
-} from 'lucide-react'
+} from '../assets/icons'
 
 export default function Profile() {
   const { id: paramId } = useParams()

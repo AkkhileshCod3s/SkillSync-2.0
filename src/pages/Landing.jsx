@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { TaglineBadge, Button } from '../components/ui'
 import footerLogoIcon from '../assets/footer-logo-icon.png'
 import Reveal from '../components/Reveal'
-import { Repeat, Wrench, HandCoins, Users, ClipboardCheck } from 'lucide-react'
+import { Repeat, Wrench, HandCoins, Users, ClipboardCheck } from '../assets/icons'
 
 export default function Landing() {
   const navigate = useNavigate()

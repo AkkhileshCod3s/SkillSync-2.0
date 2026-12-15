@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Bell } from 'lucide-react'
+import { Bell } from '../assets/icons'
 import { api } from '../api'
 import useAsync from '../hooks/useAsync'
 

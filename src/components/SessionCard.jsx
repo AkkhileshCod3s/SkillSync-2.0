@@ -8,7 +8,7 @@ import {
   Share2,
   Video,
   XCircle,
-} from 'lucide-react'
+} from '../assets/icons'
 
 import { Avatar, Stars } from './ui'
 

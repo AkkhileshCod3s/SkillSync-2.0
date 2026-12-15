@@ -24,7 +24,7 @@ import {
   MessageCircle,
   CalendarDays,
   X,
-} from 'lucide-react'
+} from '../assets/icons'
 
 const TABS = [
   { key: 'sent', label: 'Pending Sent', icon: Send },

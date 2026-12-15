@@ -1,5 +1,6 @@
 
 import { useState } from 'react'
+import { X, Sparkles, CheckCircle2 } from '../assets/icons'
 import { useApp } from '../AppContext'
 import useAction from '../hooks/useAction'
 import { planForUser } from '../data/logic'
@@ -168,7 +169,7 @@ export default function LearningPlan() {
                           title="Remove milestone"
                           onClick={() => remove(milestone.id)}
                         >
-                          ×
+                          <X size={16} aria-hidden="true" />
                         </button>
                       </article>
                     </Reveal>
@@ -176,7 +177,7 @@ export default function LearningPlan() {
                 </div>
               ) : (
                 <div className="learning-plan-empty">
-                  <span aria-hidden="true">✦</span>
+                  <span aria-hidden="true"><Sparkles size="1em" /></span>
                   <h3>Your journey starts here</h3>
                   <p>
                     Add your first milestone below and start tracking your
@@ -220,7 +221,7 @@ export default function LearningPlan() {
         {total > 0 && done === total && (
           <Reveal delay={150}>
             <div className="learning-plan-complete">
-              <span aria-hidden="true">✦</span>
+              <span aria-hidden="true"><CheckCircle2 size="1em" /></span>
               <div>
                 <strong>All milestones completed!</strong>
                 <p>Great work! You've completed every task in this plan.</p>

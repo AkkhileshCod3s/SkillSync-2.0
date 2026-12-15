@@ -1259,6 +1259,9 @@
 }
 
 .leaderboard-empty-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   margin-top: 16px;
   color: var(--color-black);
   font-size: 12px;
@@ -1446,7 +1449,8 @@
 
 .dashboard-wave {
   display: inline-block;
-  font-family: sans-serif;
+  margin-left: 8px;
+  vertical-align: middle;
   font-size: 0.75em;
 }
 
