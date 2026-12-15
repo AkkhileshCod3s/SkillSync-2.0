@@ -145,7 +145,6 @@ Open your Supabase project, go to **SQL Editor**, and run the scripts in this or
  
 1. [`database/01_schema.sql`](database/01_schema.sql): creates tables, views, triggers, RPC functions and security policies.
 2. [`database/02_seed.sql`](database/02_seed.sql): adds demo profiles, skills, requests and sessions (optional but recommended).
-3. [`database/03_fix_anon_access.sql`](database/03_fix_anon_access.sql): only for a database that was deployed **before** this patch existed. It lets logged-out visitors load public pages. Safe to run more than once.
  
 ### 4. Configure environment variables
  
